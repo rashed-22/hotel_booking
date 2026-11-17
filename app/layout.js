@@ -1,4 +1,6 @@
+import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
+import Navbar, { NavbarFallback } from "@/components/Navbar";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -22,7 +24,15 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {/* The Navbar reads the login cookie, which is only known per request.
+            With Cache Components enabled it must sit inside <Suspense>, so the
+            rest of the page can still be prepared ahead of time. */}
+        <Suspense fallback={<NavbarFallback />}>
+          <Navbar />
+        </Suspense>
+        {children}
+      </body>
     </html>
   );
 }
