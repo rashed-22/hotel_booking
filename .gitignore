@@ -1,0 +1,32 @@
+# dependencies
+node_modules/
+/.pnp
+.pnp.*
+
+# testing
+/coverage
+
+# Next.js build output
+.next/
+out/
+/build
+
+# environment files (secrets) – .env.example IS committed
+.env.local
+.env*.local
+
+# Vercel
+.vercel
+
+# debug logs
+npm-debug.log*
+
+# misc
+*.pem
+*.tsbuildinfo
+next-env.d.ts
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
