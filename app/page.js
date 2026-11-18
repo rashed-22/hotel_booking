@@ -67,7 +67,8 @@ async function FeaturedHotels() {
 export default function Home() {
   return (
     <main className="flex-1">
-      <section className="relative isolate">
+      {/* z-10: the date picker popover must open above the sections below. */}
+      <section className="relative isolate z-10">
         <div className="absolute inset-0 -z-10 overflow-hidden bg-ink">
           <Img src={HERO_IMAGE_URL} alt="" sizes="100vw" priority />
           <div className="absolute inset-0 bg-gradient-to-b from-ink/75 via-ink/55 to-ink/85" />

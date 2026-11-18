@@ -8,22 +8,58 @@ import ImageGallery from "@/components/ImageGallery";
 import Reveal from "@/components/Reveal";
 import RoomCard from "@/components/RoomCard";
 import Skeleton from "@/components/Skeleton";
+import { nightsBetween } from "@/lib/bookingRules";
 import { getHotelWithRooms } from "@/lib/catalog";
+import { formatShortDate, pluralize } from "@/lib/format";
+import { getRoomAvailability } from "@/lib/search";
+import { firstValues, searchUrl } from "@/lib/urls";
+import { hasErrors, validateStayInput } from "@/lib/validators";
 
 export const metadata = { title: "Hotel – BookNSnooze" };
 
+/**
+ * The stay from the URL (?checkIn&checkOut&guests, set by the search results),
+ * or null when there is none or it is not valid; the page then simply shows
+ * the hotel without stay prices.
+ */
+function readStay(query) {
+  const { errors, data } = validateStayInput(query);
+  return hasErrors(errors) ? null : { ...data, nights: nightsBetween(data.checkIn, data.checkOut) };
+}
+
+function StayBanner({ stay, city }) {
+  return (
+    <div className="mt-6 flex animate-fade-in flex-wrap items-center justify-between gap-3 rounded-2xl bg-primary-soft px-5 py-4 ring-1 ring-primary/20">
+      <p className="flex items-center gap-2 font-semibold text-primary-dark">
+        <Icon name="calendar" className="h-5 w-5" />
+        {formatShortDate(stay.checkIn)} – {formatShortDate(stay.checkOut)} · {pluralize(stay.nights, "night")} ·{" "}
+        {pluralize(stay.guests, "guest")}
+      </p>
+      <Link href={searchUrl({ city, ...stay })} className="text-sm font-semibold text-primary hover:underline">
+        Change search
+      </Link>
+    </div>
+  );
+}
+
 // FR-HOTEL-02 / FR-HOTEL-03: all saved hotel fields and its active rooms.
-async function HotelDetails({ params }) {
+async function HotelDetails({ params, searchParams }) {
   await connection(); // fresh data on every request (Cache Components)
-  const { id } = await params;
+  const [{ id }, query] = await Promise.all([params, searchParams]);
   const hotel = await getHotelWithRooms(id);
   if (!hotel) notFound(); // unknown, malformed or deactivated hotel
 
+  const stay = readStay(firstValues(query));
+  const availability = stay ? await getRoomAvailability(hotel.rooms, stay) : null;
+  const back = stay
+    ? { href: searchUrl({ city: hotel.city, ...stay }), label: "Back to results" }
+    : { href: "/hotels", label: "All hotels" };
+
   return (
     <>
-      <Link href="/hotels" className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
+      <Link href={back.href} className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
         <Icon name="arrow-left" className="h-4 w-4" />
-        All hotels
+        {back.label}
       </Link>
 
       <h1 className="mt-3 animate-slide-up text-4xl font-extrabold tracking-tight">{hotel.name}</h1>
@@ -31,6 +67,7 @@ async function HotelDetails({ params }) {
         <Icon name="map-pin" className="h-4 w-4 text-primary" />
         {hotel.address}, {hotel.city}
       </p>
+      {stay && <StayBanner stay={stay} city={hotel.city} />}
 
       {/* grid-cols-1 (= minmax(0, 1fr)) on phones: without an explicit column the
           grid grows to the width of the gallery's thumbnail strip and the cards
@@ -67,7 +104,7 @@ async function HotelDetails({ params }) {
           {hotel.rooms.map((room) => (
             <li key={room.id}>
               <Reveal>
-                <RoomCard room={room} hotelName={hotel.name} />
+                <RoomCard room={room} hotelName={hotel.name} stay={stay} availability={availability?.get(room.id)} />
               </Reveal>
             </li>
           ))}
@@ -86,11 +123,11 @@ function DetailsSkeleton() {
   );
 }
 
-export default function HotelPage({ params }) {
+export default function HotelPage({ params, searchParams }) {
   return (
     <main className="page-container flex-1 py-10">
       <Suspense fallback={<DetailsSkeleton />}>
-        <HotelDetails params={params} />
+        <HotelDetails params={params} searchParams={searchParams} />
       </Suspense>
     </main>
   );

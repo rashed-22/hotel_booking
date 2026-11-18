@@ -18,6 +18,28 @@ export function HotelGridSkeleton({ count = 3 }) {
   );
 }
 
+/** Placeholder for the /search page: filter sidebar and result cards. */
+export function SearchResultsSkeleton({ count = 3 }) {
+  return (
+    <div aria-label="Loading results" className="grid gap-8 lg:grid-cols-[17rem_minmax(0,1fr)]">
+      <Skeleton className="hidden h-80 lg:block" />
+      <ul className="space-y-5">
+        {Array.from({ length: count }, (_, index) => (
+          <li key={index} className="grid gap-4 rounded-2xl bg-white p-4 ring-1 ring-line sm:grid-cols-[16rem_minmax(0,1fr)]">
+            <Skeleton className="aspect-[4/3] w-full sm:aspect-auto sm:h-44" />
+            <div className="space-y-3 py-1">
+              <Skeleton className="h-6 w-1/2" />
+              <Skeleton className="h-4 w-1/3" />
+              <Skeleton className="h-4 w-2/3" />
+              <Skeleton className="mt-6 h-10 w-full" />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 /** Placeholder for an admin page with a title and a table. */
 export function AdminPageSkeleton() {
   return (
