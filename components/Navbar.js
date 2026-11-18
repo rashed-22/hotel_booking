@@ -1,22 +1,32 @@
 import Link from "next/link";
 import { unstable_rethrow } from "next/navigation";
+import Button from "@/components/Button";
+import Icon from "@/components/Icon";
+import StickyHeader from "@/components/StickyHeader";
+import UserMenu from "@/components/UserMenu";
 import { getCurrentUser } from "@/lib/auth";
-import LogoutButton from "@/components/LogoutButton";
 
 // Shared shell so the loading placeholder and the real header look the same.
 function NavShell({ children }) {
   return (
-    <header className="border-b border-zinc-200 bg-background dark:border-zinc-800">
-      <nav
-        aria-label="Main"
-        className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4"
-      >
-        <Link href="/" className="text-lg font-bold tracking-tight">
-          BookNSnooze
-        </Link>
-        <div className="flex items-center gap-2 text-sm sm:gap-4">{children}</div>
+    <StickyHeader>
+      <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
+        <div className="flex items-center gap-4 sm:gap-8">
+          <Link href="/" className="group flex items-center gap-2 text-lg font-extrabold tracking-tight">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-white transition group-hover:rotate-6">
+              <Icon name="bed" className="h-5 w-5" />
+            </span>
+            <span className="hidden min-[400px]:inline">
+              Book<span className="text-accent">N</span>Snooze
+            </span>
+          </Link>
+          <Link href="/hotels" className="text-sm font-semibold text-muted transition hover:text-primary">
+            Hotels
+          </Link>
+        </div>
+        <div className="flex items-center gap-2">{children}</div>
       </nav>
-    </header>
+    </StickyHeader>
   );
 }
 
@@ -33,41 +43,29 @@ export default async function Navbar() {
   let user = null;
   try {
     user = await getCurrentUser();
-  } catch (err) {
+  } catch (error) {
     // Let Next.js's own internal signals (e.g. "this part is dynamic") pass through.
-    unstable_rethrow(err);
+    unstable_rethrow(error);
     // If the database is down, still show the header (as a guest).
-    console.error("Navbar could not load user:", err.message);
+    console.error("Navbar could not load user:", error.message);
   }
 
   if (!user) {
     return (
       <NavShell>
-        <Link href="/login" className="rounded-md px-3 py-2 font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800">
-          Login
-        </Link>
-        <Link
-          href="/register"
-          className="rounded-md bg-blue-600 px-3 py-2 font-medium text-white hover:bg-blue-700"
-        >
+        <Button href="/login" variant="ghost" size="sm">
+          Log in
+        </Button>
+        <Button href="/register" size="sm">
           Register
-        </Link>
+        </Button>
       </NavShell>
     );
   }
 
   return (
     <NavShell>
-      {user.role === "admin" && (
-        <Link href="/admin" className="rounded-md px-3 py-2 font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800">
-          Admin
-        </Link>
-      )}
-      {/* Long names are cut off with "..." so the header fits on a 360 px phone. */}
-      <span className="max-w-[8rem] truncate text-zinc-600 sm:max-w-[16rem] dark:text-zinc-400" title={user.name}>
-        {user.name}
-      </span>
-      <LogoutButton />
+      <UserMenu name={user.name} isAdmin={user.role === "admin"} />
     </NavShell>
   );
 }

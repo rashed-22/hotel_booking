@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { MAX_REVIEW_COMMENT_LENGTH } from "../lib/constants.js";
 
 // SRS 4.1 Review (only used if FR-REVIEW, a Could item, is built).
 const ReviewSchema = new mongoose.Schema(
@@ -32,7 +33,7 @@ const ReviewSchema = new mongoose.Schema(
       },
     },
     // Optional comment, up to 1000 characters (FR-REVIEW-02).
-    comment: { type: String, trim: true, maxlength: 1000, default: "" },
+    comment: { type: String, trim: true, maxlength: MAX_REVIEW_COMMENT_LENGTH, default: "" },
   },
   { timestamps: true }
 );

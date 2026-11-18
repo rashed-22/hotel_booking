@@ -1,4 +1,9 @@
 import mongoose from "mongoose";
+import {
+  BOOKING_STATUSES,
+  MAX_GUESTS,
+  MAX_STAY_NIGHTS,
+} from "../lib/constants.js";
 
 /*
  * SRS 4.1 Booking.
@@ -44,14 +49,14 @@ const BookingSchema = new mongoose.Schema(
       required: true,
       match: [DATE_REGEX, "checkOut must be YYYY-MM-DD"],
     },
-    guests: { type: Number, required: true, min: 1, max: 10 },
+    guests: { type: Number, required: true, min: 1, max: MAX_GUESTS },
     // Maximum stay is 30 nights (BR-03).
-    nights: { type: Number, required: true, min: 1, max: 30 },
+    nights: { type: Number, required: true, min: 1, max: MAX_STAY_NIGHTS },
     // Calculated on the server and stored at booking time (BR-04, FR-BOOK-05).
     totalPrice: { type: Number, required: true, min: 0 },
     status: {
       type: String,
-      enum: ["confirmed", "cancelled"],
+      enum: BOOKING_STATUSES,
       default: "confirmed",
     },
     cancelledAt: { type: Date, default: null },

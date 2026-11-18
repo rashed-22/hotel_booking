@@ -1,12 +1,18 @@
 import mongoose from "mongoose";
+import {
+  MAX_ADDRESS_LENGTH,
+  MAX_CITY_LENGTH,
+  MAX_DESCRIPTION_LENGTH,
+  MAX_HOTEL_NAME_LENGTH,
+} from "../lib/constants.js";
 
 // SRS 4.1 Hotel. Hotels are deactivated, never hard-deleted (BR-05).
 const HotelSchema = new mongoose.Schema(
   {
-    name: { type: String, required: true, trim: true, maxlength: 150 },
-    city: { type: String, required: true, trim: true, maxlength: 100 },
-    address: { type: String, required: true, trim: true, maxlength: 300 },
-    description: { type: String, required: true, trim: true, maxlength: 5000 },
+    name: { type: String, required: true, trim: true, maxlength: MAX_HOTEL_NAME_LENGTH },
+    city: { type: String, required: true, trim: true, maxlength: MAX_CITY_LENGTH },
+    address: { type: String, required: true, trim: true, maxlength: MAX_ADDRESS_LENGTH },
+    description: { type: String, required: true, trim: true, maxlength: MAX_DESCRIPTION_LENGTH },
     amenities: { type: [String], default: [] },
     images: { type: [String], default: [] }, // image URLs (A-05)
     isActive: { type: Boolean, default: true },

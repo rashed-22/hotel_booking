@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { RegisterForm } from "@/components/AuthForms";
+import GuestOnly from "@/components/GuestOnly";
 
 export const metadata = { title: "Register – BookNSnooze" };
 
@@ -8,7 +9,9 @@ export const metadata = { title: "Register – BookNSnooze" };
 export default function RegisterPage() {
   return (
     <Suspense>
-      <RegisterForm />
+      <GuestOnly path="/register">
+        <RegisterForm />
+      </GuestOnly>
     </Suspense>
   );
 }

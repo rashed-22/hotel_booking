@@ -1,14 +1,21 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+import Alert from "@/components/Alert";
+import Button from "@/components/Button";
 import FormField from "@/components/FormField";
+import Img from "@/components/Img";
+import useApiForm from "@/components/useApiForm";
+import useHydrated from "@/components/useHydrated";
+import { AUTH_IMAGE_URL } from "@/lib/constants";
 import {
   safeNextPath,
   validateEmail,
+  validateLoginInput,
   validateName,
   validatePassword,
+  validateRegisterInput,
 } from "@/lib/validators";
 
 /*
@@ -19,82 +26,20 @@ import {
  *  4. on success go to ?next (or "/") and refresh the header.
  */
 
-function useAuthSubmit(endpoint) {
+function useAuthForm(endpoint) {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const next = safeNextPath(searchParams.get("next"));
+  const next = safeNextPath(useSearchParams().get("next"));
 
-  const [fieldErrors, setFieldErrors] = useState({});
-  const [formError, setFormError] = useState("");
-  const [loading, setLoading] = useState(false);
-
-  async function submit(values, clientErrors) {
-    setFormError("");
-    if (Object.keys(clientErrors).length > 0) {
-      setFieldErrors(clientErrors);
-      return;
-    }
-    setFieldErrors({});
-    setLoading(true);
-
-    try {
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
-      });
-
-      if (res.ok) {
-        // The server has set the HttpOnly cookie. Go on to the page the user
-        // wanted, and refresh so the Navbar shows their name.
-        router.replace(next);
-        router.refresh();
-        return; // keep the button in its loading state while we navigate
-      }
-
-      const data = await res.json().catch(() => null);
-      setFieldErrors(data?.error?.fields ?? {});
-      setFormError(data?.error?.message ?? "Something went wrong. Please try again.");
-    } catch {
-      setFormError("Could not reach the server. Check your connection and try again.");
-    }
-    setLoading(false);
-  }
-
-  return { next, fieldErrors, formError, loading, submit };
-}
-
-function FormCard({ title, children, footer }) {
-  return (
-    <main className="flex flex-1 items-start justify-center px-4 py-10 sm:items-center">
-      <div className="w-full max-w-sm rounded-xl border border-zinc-200 p-6 shadow-sm dark:border-zinc-800">
-        <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
-        {children}
-        <p className="mt-6 text-center text-sm text-zinc-600 dark:text-zinc-400">{footer}</p>
-      </div>
-    </main>
-  );
-}
-
-function FormError({ message }) {
-  if (!message) return null;
-  return (
-    <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">
-      {message}
-    </p>
-  );
-}
-
-function SubmitButton({ loading, children, loadingText }) {
-  return (
-    <button
-      type="submit"
-      disabled={loading}
-      className="w-full rounded-md bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
-    >
-      {loading ? loadingText : children}
-    </button>
-  );
+  const form = useApiForm({
+    url: endpoint,
+    onSuccess: () => {
+      // The server has set the HttpOnly cookie. Go on to the page the user
+      // wanted, and refresh so the Navbar shows their name.
+      router.replace(next);
+      router.refresh();
+    },
+  });
+  return { ...form, next };
 }
 
 // Keep ?next when switching between login and register.
@@ -102,34 +47,61 @@ function withNext(path, next) {
   return next === "/" ? path : `${path}?next=${encodeURIComponent(next)}`;
 }
 
+// Card with a photo panel on wide screens and the form next to it.
+function AuthCard({ title, subtitle, footer, children }) {
+  return (
+    <main className="flex flex-1 items-start justify-center bg-gradient-to-br sm:items-center from-primary-soft via-white to-orange-50 px-4 py-10">
+      <div className="grid w-full max-w-4xl animate-slide-up overflow-hidden rounded-3xl bg-white shadow-2xl lg:grid-cols-2">
+        <aside className="relative hidden min-h-[32rem] lg:block">
+          <Img src={AUTH_IMAGE_URL} alt="" sizes="448px" priority />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/30 to-transparent" />
+          <p className="absolute inset-x-0 bottom-0 p-8 text-2xl font-bold leading-snug text-white">
+            Compare rooms from many hotels.
+            <span className="block text-base font-medium text-white/80">Book the best price in minutes.</span>
+          </p>
+        </aside>
+        <div className="p-6 sm:p-10">
+          <h1 className="text-3xl font-extrabold tracking-tight">{title}</h1>
+          <p className="mt-1 text-muted">{subtitle}</p>
+          {children}
+          <p className="mt-6 text-center text-sm text-muted">{footer}</p>
+        </div>
+      </div>
+    </main>
+  );
+}
+
+function SwitchLink({ href, children }) {
+  return (
+    <Link href={href} className="font-semibold text-primary hover:underline">
+      {children}
+    </Link>
+  );
+}
+
 export function LoginForm() {
-  const { next, fieldErrors, formError, loading, submit } = useAuthSubmit("/api/auth/login");
+  const { next, fieldErrors, formError, submitting, submit } = useAuthForm("/api/auth/login");
+  const hydrated = useHydrated();
 
   function handleSubmit(event) {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const values = { email: form.get("email"), password: form.get("password") };
-
-    const errors = {};
-    if (!values.email.trim()) errors.email = "Email is required.";
-    if (!values.password) errors.password = "Password is required.";
-    submit(values, errors);
+    const formData = new FormData(event.currentTarget);
+    const values = { email: formData.get("email"), password: formData.get("password") };
+    submit(values, validateLoginInput(values).errors);
   }
 
   return (
-    <FormCard
-      title="Log in"
+    <AuthCard
+      title="Welcome back"
+      subtitle="Log in to book and manage your stays."
       footer={
         <>
-          No account yet?{" "}
-          <Link href={withNext("/register", next)} className="font-medium text-blue-600 hover:underline dark:text-blue-400">
-            Register
-          </Link>
+          No account yet? <SwitchLink href={withNext("/register", next)}>Register</SwitchLink>
         </>
       }
     >
-      <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
-        <FormError message={formError} />
+      <form onSubmit={handleSubmit} method="post" noValidate className="mt-6 space-y-4">
+        <Alert message={formError} />
         <FormField id="email" label="Email" type="email" autoComplete="email" required error={fieldErrors.email} />
         <FormField
           id="password"
@@ -139,53 +111,45 @@ export function LoginForm() {
           required
           error={fieldErrors.password}
         />
-        <SubmitButton loading={loading} loadingText="Logging in…">
-          Log in
-        </SubmitButton>
+        <Button type="submit" loading={submitting} disabled={!hydrated} className="w-full">
+          {submitting ? "Logging in…" : "Log in"}
+        </Button>
       </form>
-    </FormCard>
+    </AuthCard>
   );
 }
 
 export function RegisterForm() {
-  const { next, fieldErrors, formError, loading, submit } = useAuthSubmit("/api/auth/register");
+  const { next, fieldErrors, formError, submitting, submit } = useAuthForm("/api/auth/register");
+  const hydrated = useHydrated();
 
   function handleSubmit(event) {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
+    const formData = new FormData(event.currentTarget);
     const values = {
-      name: form.get("name"),
-      email: form.get("email"),
-      password: form.get("password"),
+      name: formData.get("name"),
+      email: formData.get("email"),
+      password: formData.get("password"),
     };
 
     // Same rules as the server (lib/validators.js), so most mistakes are
     // shown without a round trip.
-    const errors = {};
-    const nameError = validateName(values.name);
-    const emailError = validateEmail(values.email);
-    const passwordError = validatePassword(values.password);
-    if (nameError) errors.name = nameError;
-    if (emailError) errors.email = emailError;
-    if (passwordError) errors.password = passwordError;
-    submit(values, errors);
+    submit(values, validateRegisterInput(values).errors);
   }
 
   return (
-    <FormCard
-      title="Create an account"
+    <AuthCard
+      title="Create your account"
+      subtitle="It takes less than a minute."
       footer={
         <>
-          Already have an account?{" "}
-          <Link href={withNext("/login", next)} className="font-medium text-blue-600 hover:underline dark:text-blue-400">
-            Log in
-          </Link>
+          Already have an account? <SwitchLink href={withNext("/login", next)}>Log in</SwitchLink>
         </>
       }
     >
-      <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
-        <FormError message={formError} />
-        <FormField id="name" label="Name" type="text" autoComplete="name" required maxLength={100} error={fieldErrors.name} />
+      <form onSubmit={handleSubmit} method="post" noValidate className="mt-6 space-y-4">
+        <Alert message={formError} />
+        <FormField id="name" label="Name" type="text" autoComplete="name" required error={fieldErrors.name} />
         <FormField id="email" label="Email" type="email" autoComplete="email" required error={fieldErrors.email} />
         <FormField
           id="password"
@@ -196,10 +160,10 @@ export function RegisterForm() {
           hint="At least 8 characters, with at least one letter and one digit."
           error={fieldErrors.password}
         />
-        <SubmitButton loading={loading} loadingText="Creating account…">
-          Register
-        </SubmitButton>
+        <Button type="submit" loading={submitting} disabled={!hydrated} className="w-full">
+          {submitting ? "Creating account…" : "Register"}
+        </Button>
       </form>
-    </FormCard>
+    </AuthCard>
   );
 }

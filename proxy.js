@@ -1,17 +1,19 @@
 import { NextResponse } from "next/server";
-import { AUTH_COOKIE, verifyToken } from "@/lib/token";
+import { AUTH_COOKIE } from "@/lib/constants";
+import { verifyToken } from "@/lib/token";
 
 /*
  * proxy.js (called middleware.js before Next.js 16) runs BEFORE a page is
- * rendered. We use it for fast redirects:
- *   - /account/*, /booking/*  -> must be logged in
- *   - /admin/*                -> must be logged in as admin
- *   - /login, /register       -> logged-in users are sent to the home page
+ * rendered. It only does one thing: a visitor without a valid token (missing,
+ * bad signature or expired) who opens /account/*, /booking/* or /admin/* goes
+ * to /login, and the bad cookie is removed.
  *
- * It only checks the token (signature, expiry, role inside it); it does not
- * call the database. This is an "optimistic" check for a nicer user
- * experience. The real security check is repeated on the server in every
- * API route with getCurrentUser + requireRole (NFR-SEC-03).
+ * It does not call the database, so it cannot know whether the user still
+ * exists or is an admin. It therefore never decides "logged in" for the user:
+ *   - /login, /register -> pass through; the page redirects real users away
+ *     (components/GuestOnly.js)
+ *   - role checks       -> requireAdminPage() and requireRole() use the
+ *     database (NFR-SEC-03)
  */
 export async function proxy(request) {
   const { pathname, search } = request.nextUrl;
@@ -19,13 +21,7 @@ export async function proxy(request) {
   const session = await verifyToken(token);
 
   const isGuestOnly = pathname === "/login" || pathname === "/register";
-  const needsAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
-
-  if (isGuestOnly) {
-    return session
-      ? NextResponse.redirect(new URL("/", request.url))
-      : NextResponse.next();
-  }
+  if (isGuestOnly) return NextResponse.next();
 
   if (!session) {
     // Send the user to the login page and remember where they wanted to go.
@@ -35,12 +31,6 @@ export async function proxy(request) {
     // If there was a cookie, it is expired or invalid, so remove it.
     if (token) response.cookies.delete(AUTH_COOKIE);
     return response;
-  }
-
-  if (needsAdmin && session.role !== "admin") {
-    // Logged in, but not an admin: logging in again would not help,
-    // so go to the home page instead of the login page.
-    return NextResponse.redirect(new URL("/", request.url));
   }
 
   return NextResponse.next();

@@ -51,7 +51,7 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error("make-admin failed:", err.message);
+main().catch((error) => {
+  console.error("make-admin failed:", error.message);
   process.exit(1);
 });

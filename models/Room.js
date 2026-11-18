@@ -1,6 +1,9 @@
 import mongoose from "mongoose";
-
-export const ROOM_TYPES = ["single", "double", "family", "suite"];
+import {
+  MAX_ROOM_CAPACITY,
+  MIN_ROOM_CAPACITY,
+  ROOM_TYPES,
+} from "../lib/constants.js";
 
 // SRS 4.1 Room. Rooms are deactivated, never hard-deleted (BR-05).
 const RoomSchema = new mongoose.Schema(
@@ -11,14 +14,14 @@ const RoomSchema = new mongoose.Schema(
       required: true,
     },
     type: { type: String, enum: ROOM_TYPES, required: true },
-    // Capacity 1–10 (FR-ADMIN-07).
-    capacity: { type: Number, required: true, min: 1, max: 10 },
+    // Capacity limits (FR-ADMIN-07).
+    capacity: { type: Number, required: true, min: MIN_ROOM_CAPACITY, max: MAX_ROOM_CAPACITY },
     // Price in EUR per night, must be above 0 (FR-ADMIN-07, A-03).
     pricePerNight: {
       type: Number,
       required: true,
       validate: {
-        validator: (v) => v > 0,
+        validator: (price) => price > 0,
         message: "Price per night must be above 0",
       },
     },
