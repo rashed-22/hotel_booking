@@ -12,8 +12,10 @@ export default function ImageGallery({ images, alt, compact = false }) {
   const imageUrls = images ?? [];
   const current = imageUrls[selected] ?? imageUrls[0];
 
+  // min-w-0: inside a grid or flex parent, the thumbnail strip scrolls
+  // sideways instead of making the whole column wider than the screen.
   return (
-    <div>
+    <div className="min-w-0">
       <div
         className={`relative w-full overflow-hidden rounded-xl bg-line ${
           compact ? "aspect-[4/3]" : "aspect-[16/10] rounded-2xl shadow-lg sm:aspect-[16/9]"

@@ -50,21 +50,23 @@ function withNext(path, next) {
 // Card with a photo panel on wide screens and the form next to it.
 function AuthCard({ title, subtitle, footer, children }) {
   return (
-    <main className="flex flex-1 items-start justify-center bg-gradient-to-br sm:items-center from-primary-soft via-white to-orange-50 px-4 py-10">
-      <div className="grid w-full max-w-4xl animate-slide-up overflow-hidden rounded-3xl bg-white shadow-2xl lg:grid-cols-2">
-        <aside className="relative hidden min-h-[32rem] lg:block">
-          <Img src={AUTH_IMAGE_URL} alt="" sizes="448px" priority />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/30 to-transparent" />
-          <p className="absolute inset-x-0 bottom-0 p-8 text-2xl font-bold leading-snug text-white">
-            Compare rooms from many hotels.
-            <span className="block text-base font-medium text-white/80">Book the best price in minutes.</span>
-          </p>
-        </aside>
-        <div className="p-6 sm:p-10">
-          <h1 className="text-3xl font-extrabold tracking-tight">{title}</h1>
-          <p className="mt-1 text-muted">{subtitle}</p>
-          {children}
-          <p className="mt-6 text-center text-sm text-muted">{footer}</p>
+    <main className="flex flex-1 bg-gradient-to-br from-primary-soft via-white to-orange-50">
+      <div className="page-container flex items-start justify-center py-10 sm:items-center">
+        <div className="grid w-full max-w-4xl animate-slide-up overflow-hidden rounded-3xl bg-white shadow-2xl lg:grid-cols-2">
+          <aside className="relative hidden min-h-[32rem] lg:block">
+            <Img src={AUTH_IMAGE_URL} alt="" sizes="448px" priority />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/30 to-transparent" />
+            <p className="absolute inset-x-0 bottom-0 p-8 text-2xl font-bold leading-snug text-white">
+              Compare rooms from many hotels.
+              <span className="block text-base font-medium text-white/80">Book the best price in minutes.</span>
+            </p>
+          </aside>
+          <div className="p-6 sm:p-10">
+            <h1 className="text-3xl font-extrabold tracking-tight">{title}</h1>
+            <p className="mt-1 text-muted">{subtitle}</p>
+            {children}
+            <p className="mt-6 text-center text-sm text-muted">{footer}</p>
+          </div>
         </div>
       </div>
     </main>

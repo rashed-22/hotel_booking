@@ -7,7 +7,7 @@ import Icon from "@/components/Icon";
 // are shown to the visitor (NFR-REL-02).
 export default function ErrorPage({ reset }) {
   return (
-    <main className="flex flex-1 flex-col items-center justify-center px-4 py-20 text-center">
+    <main className="page-container flex flex-1 flex-col items-center justify-center py-20 text-center">
       <span className="flex h-20 w-20 animate-scale-in items-center justify-center rounded-full bg-red-50 text-red-600">
         <Icon name="alert" className="h-10 w-10" />
       </span>

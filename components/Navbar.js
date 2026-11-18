@@ -10,7 +10,7 @@ import { getCurrentUser } from "@/lib/auth";
 function NavShell({ children }) {
   return (
     <StickyHeader>
-      <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
+      <nav aria-label="Main" className="page-container flex h-16 items-center justify-between gap-4">
         <div className="flex items-center gap-4 sm:gap-8">
           <Link href="/" className="group flex items-center gap-2 text-lg font-extrabold tracking-tight">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-white transition group-hover:rotate-6">

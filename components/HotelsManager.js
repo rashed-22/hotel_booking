@@ -101,6 +101,7 @@ export default function HotelsManager({ hotels }) {
     {
       key: "name",
       header: "Hotel",
+      cardSlot: "title",
       render: (hotel) => (
         <>
           <div className="font-semibold">{hotel.name}</div>
@@ -113,17 +114,26 @@ export default function HotelsManager({ hotels }) {
       key: "rooms",
       header: "Rooms",
       render: (hotel) => (
-        <Link href={`/admin/hotels/${hotel.id}/rooms`} className="font-medium text-primary hover:underline">
-          {hotel.activeRoomCount} active / {hotel.roomCount} total
+        <Link
+          href={`/admin/hotels/${hotel.id}/rooms`}
+          className="font-medium whitespace-nowrap text-primary hover:underline"
+        >
+          {hotel.activeRoomCount} of {hotel.roomCount} rooms active
         </Link>
       ),
     },
-    { key: "status", header: "Status", render: (hotel) => <StatusBadge status={hotel.isActive ? "active" : "inactive"} /> },
+    {
+      key: "status",
+      header: "Status",
+      cardSlot: "status",
+      render: (hotel) => <StatusBadge status={hotel.isActive ? "active" : "inactive"} />,
+    },
     {
       key: "actions",
       header: "Actions",
+      cardSlot: "actions",
       render: (hotel) => (
-        <div className="flex flex-wrap gap-2">
+        <>
           <Button size="sm" variant="secondary" onClick={() => setEditing(hotel)}>
             Edit
           </Button>
@@ -137,7 +147,7 @@ export default function HotelsManager({ hotels }) {
             deactivateMessage="It will disappear from the public list and from search. Its bookings are kept."
             onChanged={() => router.refresh()}
           />
-        </div>
+        </>
       ),
     },
   ];

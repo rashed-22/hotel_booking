@@ -68,6 +68,15 @@
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
+/*
+ * The one page container: same max width and side padding on every page
+ * (navbar, public pages, admin), so all content lines up at every width.
+ * Use it as a class: <main className="page-container py-10">.
+ */
+@utility page-container {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+}
+
 /* Clean light theme only (dark mode is optional, see CLAUDE.md). */
 :root {
   color-scheme: light;

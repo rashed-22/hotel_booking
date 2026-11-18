@@ -8,7 +8,7 @@ export default function RoomCard({ room, hotelName }) {
   const label = roomTypeLabel(room.type);
 
   return (
-    <article className="grid gap-5 rounded-2xl bg-white p-4 shadow-md ring-1 ring-line transition duration-300 hover:shadow-xl sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:p-5">
+    <article className="grid grid-cols-1 gap-5 rounded-2xl bg-white p-4 shadow-md ring-1 ring-line transition duration-300 hover:shadow-xl sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:p-5">
       <ImageGallery images={room.images} alt={`${label} at ${hotelName}`} compact />
 
       <div className="flex flex-col">

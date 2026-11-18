@@ -70,14 +70,20 @@ export default function BookingsManager({ hotels }) {
   }
 
   const columns = [
-    { key: "reference", header: "Reference", render: (booking) => <span className="font-mono">{booking.reference}</span> },
+    {
+      key: "reference",
+      header: "Reference",
+      cardSlot: "title",
+      render: (booking) => <span className="font-mono font-semibold whitespace-nowrap">{booking.reference}</span>,
+    },
     {
       key: "guest",
       header: "Guest",
       render: (booking) => (
         <>
           <div>{booking.guestName}</div>
-          <div className="text-xs text-muted">{booking.guestEmail}</div>
+          {/* wrap-anywhere: a long email may break, so it cannot widen the table. */}
+          <div className="text-xs wrap-anywhere text-muted">{booking.guestEmail}</div>
         </>
       ),
     },
@@ -96,8 +102,10 @@ export default function BookingsManager({ hotels }) {
       header: "Stay",
       render: (booking) => (
         <>
-          <div className="whitespace-nowrap">
-            {booking.checkIn} → {booking.checkOut}
+          {/* Each date stays whole; on a narrow card the line may break after the arrow. */}
+          <div>
+            <span className="whitespace-nowrap">{booking.checkIn} →</span>{" "}
+            <span className="whitespace-nowrap">{booking.checkOut}</span>
           </div>
           <div className="text-xs text-muted">
             {booking.nights} {booking.nights === 1 ? "night" : "nights"}, {booking.guests}{" "}
@@ -106,11 +114,17 @@ export default function BookingsManager({ hotels }) {
         </>
       ),
     },
-    { key: "totalPrice", header: "Total", render: (booking) => `EUR ${formatPrice(booking.totalPrice)}` },
-    { key: "status", header: "Status", render: (booking) => <StatusBadge status={booking.status} /> },
+    {
+      key: "totalPrice",
+      header: "Total",
+      className: "whitespace-nowrap",
+      render: (booking) => `EUR ${formatPrice(booking.totalPrice)}`,
+    },
+    { key: "status", header: "Status", cardSlot: "status", render: (booking) => <StatusBadge status={booking.status} /> },
     {
       key: "actions",
       header: "Actions",
+      cardSlot: "actions",
       render: (booking) =>
         booking.status === "confirmed" ? (
           <Button size="sm" variant="danger" onClick={() => setBookingToCancel(booking)}>

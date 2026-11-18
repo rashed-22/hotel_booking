@@ -32,13 +32,17 @@ async function HotelDetails({ params }) {
         {hotel.address}, {hotel.city}
       </p>
 
-      <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      {/* grid-cols-1 (= minmax(0, 1fr)) on phones: without an explicit column the
+          grid grows to the width of the gallery's thumbnail strip and the cards
+          stick out past the page padding. */}
+      <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <ImageGallery images={hotel.images} alt={`${hotel.name} in ${hotel.city}`} />
 
         <div className="rounded-2xl bg-white p-6 shadow-md ring-1 ring-line">
           <h2 className="text-xl font-bold">About this hotel</h2>
-          {/* whitespace-pre-line keeps line breaks the admin typed; React escapes the text (no XSS). */}
-          <p className="mt-2 whitespace-pre-line text-muted">{hotel.description}</p>
+          {/* whitespace-pre-line keeps line breaks the admin typed; break-words wraps a
+              long URL. React escapes the text (no XSS). */}
+          <p className="mt-2 break-words whitespace-pre-line text-muted">{hotel.description}</p>
 
           {hotel.amenities.length > 0 && (
             <>
@@ -84,7 +88,7 @@ function DetailsSkeleton() {
 
 export default function HotelPage({ params }) {
   return (
-    <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10">
+    <main className="page-container flex-1 py-10">
       <Suspense fallback={<DetailsSkeleton />}>
         <HotelDetails params={params} />
       </Suspense>

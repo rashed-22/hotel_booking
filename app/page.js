@@ -40,7 +40,7 @@ async function FeaturedHotels() {
   if (hotels.length === 0) return null;
 
   return (
-    <section className="mx-auto w-full max-w-6xl px-4 py-14">
+    <section className="page-container py-14">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 className="text-3xl font-extrabold tracking-tight">Popular stays</h2>
@@ -72,7 +72,7 @@ export default function Home() {
           <Img src={HERO_IMAGE_URL} alt="" sizes="100vw" priority />
           <div className="absolute inset-0 bg-gradient-to-b from-ink/75 via-ink/55 to-ink/85" />
         </div>
-        <div className="mx-auto flex min-h-[32rem] max-w-6xl flex-col justify-center gap-8 px-4 py-16 md:min-h-[38rem]">
+        <div className="page-container flex min-h-[32rem] flex-col justify-center gap-8 py-16 md:min-h-[38rem]">
           <div className="max-w-3xl animate-slide-up text-white">
             <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl">
               Find your perfect <span className="text-accent">stay</span> in Finland
@@ -91,7 +91,7 @@ export default function Home() {
 
       <Suspense
         fallback={
-          <div className="mx-auto w-full max-w-6xl px-4 py-14">
+          <div className="page-container py-14">
             <HotelGridSkeleton />
           </div>
         }
@@ -100,7 +100,7 @@ export default function Home() {
       </Suspense>
 
       <section className="bg-white py-14">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 md:grid-cols-3">
+        <div className="page-container grid gap-8 md:grid-cols-3">
           {BENEFITS.map((benefit, index) => (
             <Reveal key={benefit.title} delayMs={index * 120}>
               <div className="rounded-2xl p-2">

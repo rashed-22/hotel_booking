@@ -6,7 +6,7 @@ export const metadata = { title: "Page not found – BookNSnooze" };
 // Custom 404 page: shown for unknown URLs and whenever a page calls notFound().
 export default function NotFound() {
   return (
-    <main className="flex flex-1 flex-col items-center justify-center px-4 py-20 text-center">
+    <main className="page-container flex flex-1 flex-col items-center justify-center py-20 text-center">
       <span className="flex h-20 w-20 animate-scale-in items-center justify-center rounded-full bg-primary-soft text-primary">
         <Icon name="bed" className="h-10 w-10" />
       </span>

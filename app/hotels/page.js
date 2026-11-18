@@ -38,7 +38,7 @@ async function HotelGrid() {
 
 export default function HotelsPage() {
   return (
-    <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10">
+    <main className="page-container flex-1 py-10">
       <h1 className="animate-slide-up text-4xl font-extrabold tracking-tight">Hotels</h1>
       <p className="mt-2 mb-8 animate-slide-up text-muted [animation-delay:100ms]">
         Browse our hotels in Oulu, Helsinki and Tampere.

@@ -122,16 +122,32 @@ export default function RoomsManager({ hotel }) {
   }
 
   const columns = [
-    { key: "type", header: "Type", render: (room) => <span className="font-semibold">{roomTypeLabel(room.type)}</span> },
+    {
+      key: "type",
+      header: "Type",
+      cardSlot: "title",
+      render: (room) => <span className="font-semibold">{roomTypeLabel(room.type)}</span>,
+    },
     { key: "capacity", header: "Capacity" },
-    { key: "pricePerNight", header: "Price / night", render: (room) => `EUR ${formatPrice(room.pricePerNight)}` },
+    {
+      key: "pricePerNight",
+      header: "Price / night",
+      className: "whitespace-nowrap",
+      render: (room) => `EUR ${formatPrice(room.pricePerNight)}`,
+    },
     { key: "amenities", header: "Amenities", render: (room) => room.amenities.join(", ") || "–" },
-    { key: "status", header: "Status", render: (room) => <StatusBadge status={room.isActive ? "active" : "inactive"} /> },
+    {
+      key: "status",
+      header: "Status",
+      cardSlot: "status",
+      render: (room) => <StatusBadge status={room.isActive ? "active" : "inactive"} />,
+    },
     {
       key: "actions",
       header: "Actions",
+      cardSlot: "actions",
       render: (room) => (
-        <div className="flex flex-wrap gap-2">
+        <>
           <Button size="sm" variant="secondary" onClick={() => setEditing(room)}>
             Edit
           </Button>
@@ -142,7 +158,7 @@ export default function RoomsManager({ hotel }) {
             deactivateMessage="It will no longer appear for guests. Existing bookings are kept."
             onChanged={() => router.refresh()}
           />
-        </div>
+        </>
       ),
     },
   ];
@@ -154,11 +170,15 @@ export default function RoomsManager({ hotel }) {
           <Icon name="arrow-left" className="h-4 w-4" />
           All hotels
         </Link>
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
-          <h1 className="flex flex-wrap items-center gap-3 text-3xl font-extrabold tracking-tight">
-            Rooms: {hotel.name}
-            {!hotel.isActive && <StatusBadge status="inactive" />}
-          </h1>
+        {/* The city stays under the hotel name, also when the button wraps below on a phone. */}
+        <div className="mt-2 flex flex-wrap items-end justify-between gap-3">
+          <div className="min-w-0">
+            <h1 className="flex flex-wrap items-center gap-3 text-3xl font-extrabold tracking-tight">
+              Rooms: {hotel.name}
+              {!hotel.isActive && <StatusBadge status="inactive" />}
+            </h1>
+            <p className="text-muted">{hotel.city}</p>
+          </div>
           {!editing && (
             <Button onClick={() => setEditing("new")}>
               <Icon name="plus" className="h-4 w-4" />
@@ -166,7 +186,6 @@ export default function RoomsManager({ hotel }) {
             </Button>
           )}
         </div>
-        <p className="text-muted">{hotel.city}</p>
       </div>
 
       {editing && (

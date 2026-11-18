@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import Button from "@/components/Button";
 
 /*
@@ -19,6 +19,7 @@ export default function ConfirmDialog({
   onCancel,
 }) {
   const dialogRef = useRef(null);
+  const titleId = useId(); // unique per dialog: a list renders one dialog per row
 
   // Keep the native dialog in sync with the `open` prop.
   useEffect(() => {
@@ -37,11 +38,11 @@ export default function ConfirmDialog({
       onClick={(event) => {
         if (event.target === dialogRef.current) onCancel(); // click on the backdrop
       }}
-      aria-labelledby="confirm-dialog-title"
+      aria-labelledby={titleId}
       className="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl bg-white p-0 text-ink shadow-2xl"
     >
       <div className="p-6">
-        <h2 id="confirm-dialog-title" className="text-xl font-bold">
+        <h2 id={titleId} className="text-xl font-bold">
           {title}
         </h2>
         <p className="mt-2 text-muted">{message}</p>

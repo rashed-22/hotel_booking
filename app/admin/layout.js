@@ -11,12 +11,13 @@ export const metadata = { title: "Admin – BookNSnooze" };
 // admin API route (FR-ADMIN-01).
 export default function AdminLayout({ children }) {
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col md:flex-row">
+    <div className="page-container flex flex-1 flex-col gap-6 py-6 lg:flex-row lg:gap-8 lg:py-10">
       {/* usePathname() inside AdminNav needs a Suspense boundary (Cache Components) */}
-      <Suspense fallback={<div className="md:w-60" />}>
+      <Suspense fallback={<div className="h-16 rounded-2xl bg-white ring-1 ring-line lg:w-56 lg:shrink-0" />}>
         <AdminNav />
       </Suspense>
-      <div className="min-w-0 flex-1 p-4 md:p-8">
+      {/* min-w-0: a wide table scrolls inside its card instead of widening the page. */}
+      <div className="min-w-0 flex-1">
         <Suspense fallback={<AdminPageSkeleton />}>
           <AdminGate>{children}</AdminGate>
         </Suspense>
