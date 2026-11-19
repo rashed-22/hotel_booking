@@ -1,6 +1,6 @@
-import { errorResponse, readValidatedBody } from "@/lib/api";
+import { errorResponse, problemResponse, readValidatedBody } from "@/lib/api";
 import { adminRoute } from "@/lib/routes";
-import { setHotelActive, updateHotel } from "@/lib/catalogAdmin";
+import { deleteHotel, setHotelActive, updateHotel } from "@/lib/catalogAdmin";
 import { isObjectId, validateActiveInput, validateHotelInput } from "@/lib/validators";
 
 const hotelNotFound = () => errorResponse(404, "HOTEL_NOT_FOUND", "Hotel not found.");
@@ -18,8 +18,6 @@ export const PUT = adminRoute(async (request, { params }) => {
 });
 
 // PATCH /api/admin/hotels/:id – activate or deactivate: { "isActive": false }.
-// There is no DELETE route on purpose: hotels with bookings must never be
-// removed (BR-05), so "removing" a hotel means deactivating it.
 export const PATCH = adminRoute(async (request, { params }) => {
   const { id } = await params;
   if (!isObjectId(id)) return hotelNotFound();
@@ -29,4 +27,14 @@ export const PATCH = adminRoute(async (request, { params }) => {
 
   const hotel = await setHotelActive(id, data.isActive);
   return hotel ? Response.json({ hotel }) : hotelNotFound();
+});
+
+// DELETE /api/admin/hotels/:id – delete the hotel and its rooms. 409 if any
+// room ever had a booking: deactivate instead (BR-05).
+export const DELETE = adminRoute(async (request, { params }) => {
+  const { id } = await params;
+  if (!isObjectId(id)) return hotelNotFound();
+
+  const { problem, roomsDeleted } = await deleteHotel(id);
+  return problem ? problemResponse(problem) : Response.json({ deleted: true, roomsDeleted });
 });

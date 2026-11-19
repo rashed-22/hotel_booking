@@ -8,17 +8,20 @@ import AdminForm from "@/components/AdminForm";
 import AdminTable from "@/components/AdminTable";
 import Button from "@/components/Button";
 import CatalogListFields from "@/components/CatalogListFields";
+import DeleteButton from "@/components/DeleteButton";
 import FormField from "@/components/FormField";
 import Icon from "@/components/Icon";
 import StatusBadge from "@/components/StatusBadge";
 import { useToast } from "@/components/Toast";
 import useApiForm from "@/components/useApiForm";
 import useFormValues from "@/components/useFormValues";
+import { pluralize } from "@/lib/format";
 import { parseCommaList, parseLines, validateHotelInput } from "@/lib/validators";
 
 /*
  * /admin/hotels: table of ALL hotels (also inactive) + add/edit form.
- * Hotels are never deleted, only deactivated (BR-05, FR-ADMIN-02).
+ * A hotel can be deleted only if it never had a booking, otherwise it is
+ * deactivated (BR-05, FR-ADMIN-02).
  * After every change we call router.refresh() so the server page loads the
  * new list.
  */
@@ -168,6 +171,13 @@ export default function HotelsManager({ hotels }) {
             itemName={hotel.name}
             deactivateMessage="It will disappear from the public list and from search. Its bookings are kept."
             onChanged={() => router.refresh()}
+          />
+          <DeleteButton
+            url={`/api/admin/hotels/${hotel.id}`}
+            itemName={hotel.name}
+            hasBookings={hotel.hasBookings}
+            deleteMessage={`This permanently deletes ${hotel.name} and ${pluralize(hotel.roomCount, "room")}. This cannot be undone.`}
+            onDeleted={() => router.refresh()}
           />
         </>
       ),

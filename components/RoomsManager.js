@@ -8,6 +8,7 @@ import AdminForm from "@/components/AdminForm";
 import AdminTable from "@/components/AdminTable";
 import Button from "@/components/Button";
 import CatalogListFields from "@/components/CatalogListFields";
+import DeleteButton from "@/components/DeleteButton";
 import FormField from "@/components/FormField";
 import Icon from "@/components/Icon";
 import StatusBadge from "@/components/StatusBadge";
@@ -20,7 +21,8 @@ import { parseCommaList, parseLines, validateRoomInput } from "@/lib/validators"
 
 /*
  * /admin/hotels/[id]/rooms: all rooms of one hotel + add/edit form.
- * Rooms are never deleted, only deactivated (BR-05, FR-ADMIN-03).
+ * A room can be deleted only if it never had a booking, otherwise it is
+ * deactivated (BR-05, FR-ADMIN-03).
  */
 
 // An empty box stays "" so the validator reports "required", and "abc" becomes
@@ -165,6 +167,13 @@ export default function RoomsManager({ hotel }) {
             itemName={`this ${roomTypeLabel(room.type).toLowerCase()}`}
             deactivateMessage="It will no longer appear for guests. Existing bookings are kept."
             onChanged={() => router.refresh()}
+          />
+          <DeleteButton
+            url={`/api/admin/rooms/${room.id}`}
+            itemName={`This ${roomTypeLabel(room.type).toLowerCase()}`}
+            hasBookings={room.hasBookings}
+            deleteMessage={`This permanently deletes this ${roomTypeLabel(room.type).toLowerCase()} of ${hotel.name}. This cannot be undone.`}
+            onDeleted={() => router.refresh()}
           />
         </>
       ),

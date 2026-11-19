@@ -6,6 +6,7 @@ const VARIANTS = {
   accent: "bg-accent text-ink shadow-sm hover:bg-accent-dark hover:shadow-md",
   secondary: "border border-line bg-white text-ink hover:border-primary hover:text-primary",
   danger: "bg-red-600 text-white shadow-sm hover:bg-red-700 hover:shadow-md",
+  "danger-outline": "border border-red-300 bg-white text-red-700 hover:border-red-600 hover:bg-red-50",
   ghost: "text-ink hover:bg-primary-soft hover:text-primary",
 };
 
