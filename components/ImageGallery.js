@@ -42,7 +42,7 @@ export default function ImageGallery({ images, alt, compact = false }) {
                 aria-label={`Show image ${index + 1} of ${imageUrls.length}`}
                 aria-current={index === selected ? "true" : undefined}
                 className={`relative block overflow-hidden rounded-lg border-2 transition ${
-                  compact ? "h-10 w-14" : "h-14 w-20 sm:h-16 sm:w-24"
+                  compact ? "h-11 w-14" : "h-14 w-20 sm:h-16 sm:w-24"
                 } ${index === selected ? "border-primary" : "border-transparent opacity-70 hover:opacity-100"}`}
               >
                 <Img src={url} alt="" sizes="96px" />

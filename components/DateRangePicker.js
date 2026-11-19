@@ -106,7 +106,14 @@ export default function DateRangePicker({ id, checkIn, checkOut, today, onChange
   }, [open]);
 
   function toggle() {
-    if (!open) setViewMonth(startOfMonth(checkIn || today));
+    if (!open) {
+      setViewMonth(startOfMonth(checkIn || today));
+      // Keyboard users land on the chosen check-in (or today) so the arrow keys work at once.
+      const startDay = checkIn || today;
+      requestAnimationFrame(() => {
+        containerRef.current?.querySelector(`[data-date="${startDay}"]:not(:disabled)`)?.focus();
+      });
+    }
     setOpen(!open);
   }
 
@@ -156,7 +163,7 @@ export default function DateRangePicker({ id, checkIn, checkOut, today, onChange
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-describedby={describedBy}
-        className={`mt-1 flex w-full items-center justify-between gap-2 rounded-lg border bg-white px-3 py-2 text-left text-base transition outline-none focus:border-primary focus:ring-4 focus:ring-primary/15 ${
+        className={`mt-1 flex w-full items-center justify-between gap-2 rounded-lg border bg-white px-3 py-2.5 text-left text-base transition outline-none focus:border-primary focus:ring-4 focus:ring-primary/15 ${
           invalid ? "border-red-400" : "border-line hover:border-primary/50"
         }`}
       >
@@ -167,7 +174,7 @@ export default function DateRangePicker({ id, checkIn, checkOut, today, onChange
         </span>
         {nights > 0 && (
           // key replays the pop animation each time the number changes
-          <span key={nights} className="shrink-0 animate-scale-in rounded-full bg-accent/15 px-2 py-0.5 text-xs font-bold text-accent-dark">
+          <span key={nights} className="shrink-0 animate-scale-in rounded-full bg-accent/15 px-2 py-0.5 text-xs font-bold text-accent-ink">
             {pluralize(nights, "night")}
           </span>
         )}
@@ -185,7 +192,7 @@ export default function DateRangePicker({ id, checkIn, checkOut, today, onChange
               onClick={() => setViewMonth(addMonths(viewMonth, -1))}
               disabled={!canGoBack}
               aria-label="Previous month"
-              className="rounded-full p-2 transition hover:bg-primary-soft hover:text-primary disabled:opacity-30 disabled:hover:bg-transparent"
+              className="rounded-full p-3 transition hover:bg-primary-soft hover:text-primary disabled:opacity-30 disabled:hover:bg-transparent"
             >
               <Icon name="chevron-left" className="h-5 w-5" />
             </button>
@@ -197,7 +204,7 @@ export default function DateRangePicker({ id, checkIn, checkOut, today, onChange
               onClick={() => setViewMonth(addMonths(viewMonth, 1))}
               disabled={!canGoForward}
               aria-label="Next month"
-              className="rounded-full p-2 transition hover:bg-primary-soft hover:text-primary disabled:opacity-30 disabled:hover:bg-transparent"
+              className="rounded-full p-3 transition hover:bg-primary-soft hover:text-primary disabled:opacity-30 disabled:hover:bg-transparent"
             >
               <Icon name="chevron-right" className="h-5 w-5" />
             </button>

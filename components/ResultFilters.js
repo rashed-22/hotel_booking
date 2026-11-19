@@ -3,7 +3,7 @@
 import { ROOM_TYPES } from "@/lib/constants";
 import { formatPrice, roomTypeLabel } from "@/lib/format";
 
-const SLIDER_CLASSES = "mt-1 w-full cursor-pointer accent-primary";
+const SLIDER_CLASSES = "mt-1 h-6 w-full cursor-pointer accent-primary";
 
 function chipClasses(selected, disabled) {
   if (selected) return "border-primary bg-primary text-white shadow-md";

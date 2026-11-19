@@ -67,7 +67,7 @@ export default function BookingCard({ booking, isUpcoming, index, onCancel }) {
         <StatusBadge status={booking.status} className="absolute top-3 left-3 shadow-md" />
       </div>
 
-      <div className={`flex flex-col gap-4 p-5 ${cancelled ? "opacity-75" : ""}`}>
+      <div className="flex flex-col gap-4 p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <p className="text-sm font-semibold text-primary">{roomTypeLabel(booking.roomType)}</p>

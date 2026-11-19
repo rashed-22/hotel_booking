@@ -14,7 +14,7 @@ import { hasErrors, validateSearchInput } from "@/lib/validators";
 const GUEST_COUNTS = Array.from({ length: MAX_GUESTS }, (_, index) => index + 1);
 
 const SELECT_CLASSES =
-  "mt-1 block w-full rounded-lg border border-line bg-white px-3 py-2 text-base outline-none transition hover:border-primary/50 focus:border-primary focus:ring-4 focus:ring-primary/15";
+  "mt-1 block w-full rounded-lg border border-line bg-white px-3 py-2.5 text-base outline-none transition hover:border-primary/50 focus:border-primary focus:ring-4 focus:ring-primary/15";
 
 // One field of the search bar: icon, small label, the control and its error message.
 function SearchField({ id, label, icon, error, errorId, children }) {

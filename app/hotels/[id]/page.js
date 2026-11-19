@@ -35,7 +35,7 @@ function StayBanner({ stay, city }) {
         {formatShortDate(stay.checkIn)} – {formatShortDate(stay.checkOut)} · {pluralize(stay.nights, "night")} ·{" "}
         {pluralize(stay.guests, "guest")}
       </p>
-      <Link href={searchUrl({ city, ...stay })} className="text-sm font-semibold text-primary hover:underline">
+      <Link href={searchUrl({ city, ...stay })} className="inline-flex min-h-11 items-center text-sm font-semibold text-primary hover:underline">
         Change search
       </Link>
     </div>
@@ -57,7 +57,7 @@ async function HotelDetails({ params, searchParams }) {
 
   return (
     <>
-      <Link href={back.href} className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
+      <Link href={back.href} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary hover:underline">
         <Icon name="arrow-left" className="h-4 w-4" />
         {back.label}
       </Link>

@@ -30,7 +30,7 @@ export default function CopyButton({ text, label }) {
       type="button"
       onClick={copy}
       aria-label={label}
-      className="flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-white text-muted transition hover:-translate-y-0.5 hover:border-primary hover:text-primary"
+      className="flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-white text-muted sm:h-9 sm:w-9 transition hover:-translate-y-0.5 hover:border-primary hover:text-primary"
     >
       <Icon name={copied ? "check" : "copy"} className="h-4 w-4" />
     </button>

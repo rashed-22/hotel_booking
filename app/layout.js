@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
+import Footer from "@/components/Footer";
 import Navbar, { NavbarFallback } from "@/components/Navbar";
 import { ToastProvider } from "@/components/Toast";
 import "./globals.css";
@@ -32,6 +33,7 @@ export default function RootLayout({ children }) {
             <Navbar />
           </Suspense>
           {children}
+          <Footer />
         </ToastProvider>
       </body>
     </html>

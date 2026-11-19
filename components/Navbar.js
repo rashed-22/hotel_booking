@@ -12,15 +12,19 @@ function NavShell({ children }) {
     <StickyHeader>
       <nav aria-label="Main" className="page-container flex h-16 items-center justify-between gap-4">
         <div className="flex items-center gap-4 sm:gap-8">
-          <Link href="/" className="group flex items-center gap-2 text-lg font-extrabold tracking-tight">
+          <Link href="/" className="group flex min-h-11 items-center gap-2 text-lg font-extrabold tracking-tight">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-white transition group-hover:rotate-6">
               <Icon name="bed" className="h-5 w-5" />
             </span>
-            <span className="hidden min-[400px]:inline">
+            <span>
               Book<span className="text-accent">N</span>Snooze
             </span>
           </Link>
-          <Link href="/hotels" className="text-sm font-semibold text-muted transition hover:text-primary">
+          {/* On a phone this link lives in the menu (GuestAuthLinks / UserMenu). */}
+          <Link
+            href="/hotels"
+            className="hidden min-h-11 items-center text-sm font-semibold text-muted transition hover:text-primary sm:flex"
+          >
             Hotels
           </Link>
         </div>

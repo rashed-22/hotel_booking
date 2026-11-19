@@ -41,15 +41,15 @@ export function HotelBanner({ hotel, roomType, priority = false }) {
 
 function Fact({ icon, label, value }) {
   return (
-    <div className="flex items-center gap-3 rounded-xl bg-canvas p-3">
+    <li className="flex items-center gap-3 rounded-xl bg-canvas p-3">
       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-primary shadow-sm">
         <Icon name={icon} className="h-4 w-4" />
       </span>
       <div className="min-w-0">
-        <dt className="text-xs font-medium text-muted">{label}</dt>
-        <dd className="font-semibold">{value}</dd>
+        <p className="text-xs font-medium text-muted">{label}</p>
+        <p className="font-semibold">{value}</p>
       </div>
-    </div>
+    </li>
   );
 }
 
@@ -59,12 +59,12 @@ function Fact({ icon, label, value }) {
  */
 export function StayFacts({ checkIn, checkOut, nights, guests }) {
   return (
-    <dl className="grid grid-cols-1 gap-3 min-[400px]:grid-cols-2">
+    <ul className="grid grid-cols-1 gap-3 min-[400px]:grid-cols-2">
       <Fact icon="calendar" label="Check-in" value={formatShortDate(checkIn)} />
       <Fact icon="calendar" label="Check-out" value={formatShortDate(checkOut)} />
       <Fact icon="moon" label="Length of stay" value={pluralize(nights, "night")} />
       <Fact icon="users" label="Guests" value={pluralize(guests, "guest")} />
-    </dl>
+    </ul>
   );
 }
 

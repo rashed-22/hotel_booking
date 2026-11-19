@@ -10,7 +10,7 @@ export default function NotFound() {
       <span className="flex h-20 w-20 animate-scale-in items-center justify-center rounded-full bg-primary-soft text-primary">
         <Icon name="bed" className="h-10 w-10" />
       </span>
-      <p className="mt-6 text-sm font-bold tracking-widest text-accent-dark uppercase">Error 404</p>
+      <p className="mt-6 text-sm font-bold tracking-widest text-accent-ink uppercase">Error 404</p>
       <h1 className="mt-2 text-4xl font-extrabold tracking-tight">This room is empty</h1>
       <p className="mt-3 max-w-md text-muted">
         We could not find the page you were looking for. It may have moved, or the hotel is no longer listed.

@@ -12,7 +12,8 @@
   --color-primary-dark: #1448c8;
   --color-primary-soft: #e8f0ff;
   --color-accent: #ff8a1f;
-  --color-accent-dark: #e06f00;
+  --color-accent-dark: #e06f00; /* hover colour for accent buttons */
+  --color-accent-ink: #a14d00; /* orange TEXT on white or light backgrounds (6:1 contrast) */
   --color-ink: #14213d; /* main text */
   --color-muted: #55607a; /* secondary text, 6:1 contrast on white */
   --color-canvas: #f5f7fb; /* page background */

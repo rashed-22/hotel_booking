@@ -5,13 +5,13 @@ import Link from "next/link";
 import Icon from "@/components/Icon";
 import LogoutButton from "@/components/LogoutButton";
 
-function MenuLink({ href, icon, onSelect, children }) {
+function MenuLink({ href, icon, onSelect, className = "", children }) {
   return (
     <Link
       href={href}
       role="menuitem"
       onClick={onSelect}
-      className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium hover:bg-primary-soft hover:text-primary"
+      className={`flex min-h-11 items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium hover:bg-primary-soft hover:text-primary ${className}`}
     >
       <Icon name={icon} className="h-4 w-4" />
       {children}
@@ -48,7 +48,7 @@ export default function UserMenu({ name, isAdmin }) {
         onClick={() => setOpen((isOpen) => !isOpen)}
         aria-haspopup="menu"
         aria-expanded={open}
-        className="flex items-center gap-2 rounded-xl border border-line bg-white px-3 py-2 text-sm font-medium transition hover:border-primary"
+        className="flex min-h-11 items-center gap-2 rounded-xl border border-line bg-white px-3 py-2 text-sm font-medium transition hover:border-primary"
       >
         <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs font-bold text-white">
           {name.charAt(0).toUpperCase()}
@@ -63,6 +63,10 @@ export default function UserMenu({ name, isAdmin }) {
           role="menu"
           className="absolute right-0 mt-2 w-48 origin-top-right animate-scale-in rounded-xl border border-line bg-white p-1 shadow-xl"
         >
+          {/* The header has no room for this link on a phone, so it lives here. */}
+          <MenuLink href="/hotels" icon="hotel" onSelect={() => setOpen(false)} className="sm:hidden">
+            Hotels
+          </MenuLink>
           <MenuLink href="/account/bookings" icon="ticket" onSelect={() => setOpen(false)}>
             My bookings
           </MenuLink>
