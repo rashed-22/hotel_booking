@@ -67,7 +67,14 @@ function RoomForm({ hotelId, room, onSaved, onCancel }) {
       onCancel={onCancel}
     >
       <div className="grid gap-4 sm:grid-cols-3">
-        <FormField as="select" id="type" label="Room type" value={values.type} onChange={onChange("type")} error={fieldErrors.type}>
+        <FormField
+          as="select"
+          id="type"
+          label="Room type"
+          value={values.type}
+          onChange={onChange("type")}
+          error={fieldErrors.type}
+        >
           {ROOM_TYPES.map((type) => (
             <option key={type} value={type}>
               {roomTypeLabel(type)}
@@ -167,7 +174,10 @@ export default function RoomsManager({ hotel }) {
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/admin/hotels" className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary hover:underline">
+        <Link
+          href="/admin/hotels"
+          className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary hover:underline"
+        >
           <Icon name="arrow-left" className="h-4 w-4" />
           All hotels
         </Link>

@@ -1,9 +1,5 @@
 import mongoose from "mongoose";
-import {
-  BOOKING_STATUSES,
-  MAX_GUESTS,
-  MAX_STAY_NIGHTS,
-} from "../lib/constants.js";
+import { BOOKING_STATUSES, MAX_GUESTS, MAX_STAY_NIGHTS } from "../lib/constants.js";
 
 /*
  * SRS 4.1 Booking.
@@ -61,7 +57,7 @@ const BookingSchema = new mongoose.Schema(
     },
     cancelledAt: { type: Date, default: null },
   },
-  { timestamps: true } // adds createdAt and updatedAt
+  { timestamps: true }, // adds createdAt and updatedAt
 );
 
 // Safety net: check-out must be after check-in.
@@ -76,5 +72,4 @@ BookingSchema.index({ roomId: 1, checkIn: 1, checkOut: 1 });
 // "My bookings" (FR-BOOK-06) lists one user's bookings split by check-out date.
 BookingSchema.index({ userId: 1, checkOut: 1 });
 
-export default mongoose.models.Booking ||
-  mongoose.model("Booking", BookingSchema);
+export default mongoose.models.Booking || mongoose.model("Booking", BookingSchema);

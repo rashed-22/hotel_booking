@@ -34,7 +34,16 @@ describe("isBookingReference", () => {
   });
 
   it("rejects wrong formats and non-strings before they reach the database", () => {
-    for (const value of ["bns-7k4q2m", "BNS-7K4Q2", "BNS-7K4Q2MM", "XYZ-7K4Q2M", "BNS-7K4Q0M", "", null, { $ne: null }]) {
+    for (const value of [
+      "bns-7k4q2m",
+      "BNS-7K4Q2",
+      "BNS-7K4Q2MM",
+      "XYZ-7K4Q2M",
+      "BNS-7K4Q0M",
+      "",
+      null,
+      { $ne: null },
+    ]) {
       expect(isBookingReference(value)).toBe(false);
     }
   });

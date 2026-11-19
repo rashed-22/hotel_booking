@@ -17,7 +17,7 @@ export const POST = apiRoute(async (request) => {
     const response = errorResponse(
       429,
       "TOO_MANY_ATTEMPTS",
-      "Too many failed login attempts. Please try again in 15 minutes."
+      "Too many failed login attempts. Please try again in 15 minutes.",
     );
     response.headers.set("Retry-After", String(limit.retryAfterSeconds));
     return response;

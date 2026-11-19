@@ -140,7 +140,9 @@ async function runTest(users) {
 
   console.log(`Server: ${baseUrl}`);
   console.log(`Room:   ${room.type} at ${room.hotelId.name}, ${room.hotelId.city} (EUR ${room.pricePerNight} / night)`);
-  console.log(`Stay:   ${stay.checkIn} -> ${stay.checkOut} (${STAY_NIGHTS} nights, expected total EUR ${expectedTotal})\n`);
+  console.log(
+    `Stay:   ${stay.checkIn} -> ${stay.checkOut} (${STAY_NIGHTS} nights, expected total EUR ${expectedTotal})\n`,
+  );
 
   const cookies = await Promise.all(users.map(logIn));
   const body = { roomId: String(room._id), ...stay, guests: 1, totalPrice: FAKE_CLIENT_PRICE };
@@ -162,7 +164,11 @@ async function runTest(users) {
   console.log(`\nConfirmed bookings for this room and stay in the database: ${confirmedInDatabase}`);
   console.log(`Price sent by the client (EUR ${FAKE_CLIENT_PRICE}) ignored: ${priceIgnored ? "yes" : "NO"}`);
   const passed = winners.length === 1 && losers.length === 1 && confirmedInDatabase === 1 && priceIgnored;
-  console.log(passed ? "\nPASS: exactly one booking succeeded (NFR-REL-01)." : "\nFAIL: expected exactly one success and one 409.");
+  console.log(
+    passed
+      ? "\nPASS: exactly one booking succeeded (NFR-REL-01)."
+      : "\nFAIL: expected exactly one success and one 409.",
+  );
   return passed;
 }
 
@@ -178,7 +184,7 @@ async function cleanUp() {
     User.deleteMany({ _id: { $in: testUserIds } }),
   ]);
   console.log(
-    `\nCleanup: deleted ${bookings.deletedCount} test bookings, ${locks.deletedCount} night locks, ${users.deletedCount} test users.`
+    `\nCleanup: deleted ${bookings.deletedCount} test bookings, ${locks.deletedCount} night locks, ${users.deletedCount} test users.`,
   );
 }
 
@@ -198,6 +204,7 @@ async function main() {
 
 main().catch((error) => {
   console.error("Concurrency test failed:", error.message);
-  if (error.cause?.code === "ECONNREFUSED") console.error(`Is the server running at ${baseUrl}? Start it with npm run dev.`);
+  if (error.cause?.code === "ECONNREFUSED")
+    console.error(`Is the server running at ${baseUrl}? Start it with npm run dev.`);
   process.exitCode = 1;
 });

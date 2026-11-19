@@ -103,7 +103,10 @@ export default function SearchResults({ results, search }) {
               <span className="rounded-full bg-primary px-2 py-0.5 text-xs text-white">{activeFilterCount}</span>
             )}
           </span>
-          <Icon name="chevron-down" className={`h-5 w-5 transition-transform duration-300 ${filtersOpen ? "rotate-180" : ""}`} />
+          <Icon
+            name="chevron-down"
+            className={`h-5 w-5 transition-transform duration-300 ${filtersOpen ? "rotate-180" : ""}`}
+          />
         </button>
 
         <div
@@ -116,7 +119,11 @@ export default function SearchResults({ results, search }) {
               Filters
             </h2>
             {activeFilterCount > 0 && (
-              <button type="button" onClick={clearFilters} className="text-sm font-semibold text-primary hover:underline">
+              <button
+                type="button"
+                onClick={clearFilters}
+                className="text-sm font-semibold text-primary hover:underline"
+              >
                 Clear all
               </button>
             )}
@@ -139,7 +146,11 @@ export default function SearchResults({ results, search }) {
         </div>
 
         {visible.length === 0 ? (
-          <EmptyState icon="sliders" title="No rooms match your filters" message="Try a wider price range or another room type.">
+          <EmptyState
+            icon="sliders"
+            title="No rooms match your filters"
+            message="Try a wider price range or another room type."
+          >
             <Button onClick={clearFilters} variant="secondary">
               Clear filters
             </Button>

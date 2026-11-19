@@ -2,7 +2,11 @@ import { describe, expect, it } from "vitest";
 import { bookingUrl, safeNextPath, withNextParam } from "@/lib/urls";
 
 // FR-BOOK-01: after login the guest returns to the booking page, dates and guests included.
-const BOOKING_PATH = bookingUrl("64b7f0c2a1b2c3d4e5f60718", { checkIn: "2026-12-12", checkOut: "2026-12-15", guests: 2 });
+const BOOKING_PATH = bookingUrl("64b7f0c2a1b2c3d4e5f60718", {
+  checkIn: "2026-12-12",
+  checkOut: "2026-12-15",
+  guests: 2,
+});
 
 // Values an attacker could put in ?next= to send users to another site after login.
 const OPEN_REDIRECTS = [
@@ -39,7 +43,7 @@ describe("withNextParam (the one builder of ?next=)", () => {
   it("encodes the whole path, query string included, as ONE parameter", () => {
     const loginUrl = withNextParam("/login", BOOKING_PATH);
     expect(loginUrl).toBe(
-      "/login?next=%2Fbooking%2F64b7f0c2a1b2c3d4e5f60718%3FcheckIn%3D2026-12-12%26checkOut%3D2026-12-15%26guests%3D2"
+      "/login?next=%2Fbooking%2F64b7f0c2a1b2c3d4e5f60718%3FcheckIn%3D2026-12-12%26checkOut%3D2026-12-15%26guests%3D2",
     );
     // Reading it back gives exactly the booking page: checkOut and guests are not lost.
     const params = new URL(loginUrl, "http://localhost").searchParams;
@@ -49,7 +53,7 @@ describe("withNextParam (the one builder of ?next=)", () => {
 
   it("works for the register page too", () => {
     expect(new URL(withNextParam("/register", BOOKING_PATH), "http://localhost").searchParams.get("next")).toBe(
-      BOOKING_PATH
+      BOOKING_PATH,
     );
   });
 

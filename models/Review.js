@@ -35,7 +35,7 @@ const ReviewSchema = new mongoose.Schema(
     // Optional comment, up to 1000 characters (FR-REVIEW-02).
     comment: { type: String, trim: true, maxlength: MAX_REVIEW_COMMENT_LENGTH, default: "" },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 // Listing reviews of a hotel (GET /api/hotels/:id/reviews).

@@ -121,7 +121,12 @@ export default function BookingsManager({ hotels }) {
       className: "whitespace-nowrap",
       render: (booking) => `EUR ${formatPrice(booking.totalPrice)}`,
     },
-    { key: "status", header: "Status", cardSlot: "status", render: (booking) => <StatusBadge status={booking.status} /> },
+    {
+      key: "status",
+      header: "Status",
+      cardSlot: "status",
+      render: (booking) => <StatusBadge status={booking.status} />,
+    },
     {
       key: "actions",
       header: "Actions",

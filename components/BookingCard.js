@@ -87,7 +87,9 @@ export default function BookingCard({ booking, isUpcoming, index, onCancel }) {
           </div>
           <div className="sm:text-right">
             <p className="text-xs text-muted">Total</p>
-            <p className={`text-xl font-extrabold ${cancelled ? "line-through" : ""}`}>EUR {formatPrice(booking.totalPrice)}</p>
+            <p className={`text-xl font-extrabold ${cancelled ? "line-through" : ""}`}>
+              EUR {formatPrice(booking.totalPrice)}
+            </p>
           </div>
         </div>
 

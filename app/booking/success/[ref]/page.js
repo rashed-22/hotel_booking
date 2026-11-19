@@ -70,7 +70,12 @@ async function Confirmation({ params }) {
           </h2>
           <StatusBadge status={booking.status} />
         </div>
-        <StayFacts checkIn={booking.checkIn} checkOut={booking.checkOut} nights={booking.nights} guests={booking.guests} />
+        <StayFacts
+          checkIn={booking.checkIn}
+          checkOut={booking.checkOut}
+          nights={booking.nights}
+          guests={booking.guests}
+        />
         <div className="flex flex-wrap items-end justify-between gap-3 border-t border-line pt-4">
           <div>
             <p className="text-sm text-muted">Total (payment simulated)</p>

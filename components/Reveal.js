@@ -20,7 +20,7 @@ export default function Reveal({ children, delayMs = 0, className = "" }) {
           observer.disconnect();
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.1 },
     );
     observer.observe(element);
     return () => observer.disconnect();

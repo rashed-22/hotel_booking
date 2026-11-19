@@ -21,7 +21,9 @@ export default function Footer() {
               Book<span className="text-accent">N</span>Snooze
             </span>
           </Link>
-          <p className="mt-1 max-w-xs text-sm text-muted">Compare hotel room prices in one place and book the best deal.</p>
+          <p className="mt-1 max-w-xs text-sm text-muted">
+            Compare hotel room prices in one place and book the best deal.
+          </p>
         </div>
 
         <nav aria-label="Footer">
@@ -41,7 +43,8 @@ export default function Footer() {
       </div>
       <div className="border-t border-line">
         <p className="page-container py-4 text-xs text-muted">
-          © 2026 BookNSnooze · Capstone project, Centria University of Applied Sciences. Demo site: payments are simulated.
+          © 2026 BookNSnooze · Capstone project, Centria University of Applied Sciences. Demo site: payments are
+          simulated.
         </p>
       </div>
     </footer>

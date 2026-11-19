@@ -31,7 +31,7 @@ export function ToastProvider({ children }) {
       setToasts((current) => [...current, { id, variant, message }]);
       setTimeout(() => dismiss(id), TOAST_DURATION_MS);
     },
-    [dismiss]
+    [dismiss],
   );
 
   const api = useMemo(
@@ -39,7 +39,7 @@ export function ToastProvider({ children }) {
       success: (message) => show("success", message),
       error: (message) => show("error", message),
     }),
-    [show]
+    [show],
   );
 
   return (

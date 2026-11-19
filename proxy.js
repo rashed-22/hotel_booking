@@ -39,11 +39,5 @@ export async function proxy(request) {
 export const config = {
   // Only run on these paths, not on static files, images or API routes
   // (API routes check auth themselves and must return JSON, not redirects).
-  matcher: [
-    "/account/:path*",
-    "/booking/:path*",
-    "/admin/:path*",
-    "/login",
-    "/register",
-  ],
+  matcher: ["/account/:path*", "/booking/:path*", "/admin/:path*", "/login", "/register"],
 };

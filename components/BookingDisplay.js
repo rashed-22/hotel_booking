@@ -110,7 +110,9 @@ export function BookingSteps({ current }) {
             : "bg-line text-muted";
         return (
           <li key={label} className="flex items-center gap-2" aria-current={step === current ? "step" : undefined}>
-            {index > 0 && <span aria-hidden="true" className={`h-px w-6 sm:w-10 ${step <= current ? "bg-primary" : "bg-line"}`} />}
+            {index > 0 && (
+              <span aria-hidden="true" className={`h-px w-6 sm:w-10 ${step <= current ? "bg-primary" : "bg-line"}`} />
+            )}
             <span className={`flex h-6 w-6 items-center justify-center rounded-full text-xs ${circleStyle}`}>
               {done ? <Icon name="check" className="h-3.5 w-3.5" /> : step}
             </span>

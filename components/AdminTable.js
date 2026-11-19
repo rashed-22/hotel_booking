@@ -59,7 +59,11 @@ function RowTable({ columns, rows, rowKey, caption }) {
         <thead className="bg-canvas text-xs tracking-wide text-muted uppercase">
           <tr>
             {columns.map((column) => (
-              <th key={column.key} scope="col" className={`${CELL_PADDING} font-bold whitespace-nowrap ${column.className ?? ""}`}>
+              <th
+                key={column.key}
+                scope="col"
+                className={`${CELL_PADDING} font-bold whitespace-nowrap ${column.className ?? ""}`}
+              >
                 {column.header}
               </th>
             ))}

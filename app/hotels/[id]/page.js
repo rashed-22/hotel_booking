@@ -35,7 +35,10 @@ function StayBanner({ stay, city }) {
         {formatShortDate(stay.checkIn)} – {formatShortDate(stay.checkOut)} · {pluralize(stay.nights, "night")} ·{" "}
         {pluralize(stay.guests, "guest")}
       </p>
-      <Link href={searchUrl({ city, ...stay })} className="inline-flex min-h-11 items-center text-sm font-semibold text-primary hover:underline">
+      <Link
+        href={searchUrl({ city, ...stay })}
+        className="inline-flex min-h-11 items-center text-sm font-semibold text-primary hover:underline"
+      >
         Change search
       </Link>
     </div>
@@ -57,7 +60,10 @@ async function HotelDetails({ params, searchParams }) {
 
   return (
     <>
-      <Link href={back.href} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary hover:underline">
+      <Link
+        href={back.href}
+        className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary hover:underline"
+      >
         <Icon name="arrow-left" className="h-4 w-4" />
         {back.label}
       </Link>
@@ -86,7 +92,10 @@ async function HotelDetails({ params, searchParams }) {
               <h2 className="mt-6 text-xl font-bold">Amenities</h2>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {hotel.amenities.map((amenity) => (
-                  <li key={amenity} className="rounded-full bg-primary-soft px-3 py-1 text-sm font-medium text-primary-dark">
+                  <li
+                    key={amenity}
+                    className="rounded-full bg-primary-soft px-3 py-1 text-sm font-medium text-primary-dark"
+                  >
                     {amenity}
                   </li>
                 ))}
@@ -98,7 +107,11 @@ async function HotelDetails({ params, searchParams }) {
 
       <h2 className="mt-12 mb-5 text-3xl font-extrabold tracking-tight">Rooms</h2>
       {hotel.rooms.length === 0 ? (
-        <EmptyState icon="bed" title="No rooms available" message="This hotel has no rooms available right now. Please check back later." />
+        <EmptyState
+          icon="bed"
+          title="No rooms available"
+          message="This hotel has no rooms available right now. Please check back later."
+        />
       ) : (
         <ul className="grid gap-6">
           {hotel.rooms.map((room) => (

@@ -11,24 +11,11 @@ import { OPTIMIZED_IMAGE_HOSTS } from "@/lib/constants";
  */
 export default function Img({ src, alt, sizes, priority = false, className = "" }) {
   if (!src) {
-    return (
-      <div className="absolute inset-0 flex items-center justify-center bg-line text-sm text-muted">
-        No image
-      </div>
-    );
+    return <div className="absolute inset-0 flex items-center justify-center bg-line text-sm text-muted">No image</div>;
   }
 
   if (OPTIMIZED_IMAGE_HOSTS.includes(getHostname(src))) {
-    return (
-      <Image
-        src={src}
-        alt={alt}
-        fill
-        sizes={sizes}
-        priority={priority}
-        className={`object-cover ${className}`}
-      />
-    );
+    return <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className={`object-cover ${className}`} />;
   }
 
   return (

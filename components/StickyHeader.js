@@ -21,9 +21,7 @@ export default function StickyHeader({ children }) {
   return (
     <header
       className={`sticky top-0 z-40 border-b transition-all duration-300 ${
-        scrolled
-          ? "border-line bg-white/85 shadow-md backdrop-blur-md"
-          : "border-transparent bg-white"
+        scrolled ? "border-line bg-white/85 shadow-md backdrop-blur-md" : "border-transparent bg-white"
       }`}
     >
       {children}

@@ -169,12 +169,17 @@ export default function DateRangePicker({ id, checkIn, checkOut, today, onChange
       >
         <span className={`truncate ${checkIn ? "text-ink" : "text-muted"}`}>
           {checkIn ? formatShortDate(checkIn) : "Check-in"}
-          <span className="mx-1.5 text-muted" aria-hidden="true">→</span>
+          <span className="mx-1.5 text-muted" aria-hidden="true">
+            →
+          </span>
           {checkOut ? formatShortDate(checkOut) : "Check-out"}
         </span>
         {nights > 0 && (
           // key replays the pop animation each time the number changes
-          <span key={nights} className="shrink-0 animate-scale-in rounded-full bg-accent/15 px-2 py-0.5 text-xs font-bold text-accent-ink">
+          <span
+            key={nights}
+            className="shrink-0 animate-scale-in rounded-full bg-accent/15 px-2 py-0.5 text-xs font-bold text-accent-ink"
+          >
             {pluralize(nights, "night")}
           </span>
         )}

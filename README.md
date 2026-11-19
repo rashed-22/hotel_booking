@@ -30,15 +30,15 @@ Only the **Must** requirements of the SRS are built so far. Profile and preferen
 
 ## Tech stack
 
-| Part | Choice |
-| --- | --- |
-| Framework | Next.js (App Router), JavaScript only |
-| UI | React and Tailwind CSS (no extra UI library) |
-| Database | MongoDB Atlas with Mongoose |
-| Authentication | Own implementation: JWT in an HttpOnly cookie (`jose`) and bcrypt password hashing (`bcryptjs`) |
-| Tests | Vitest |
-| Hosting | Vercel |
-| Package manager | npm |
+| Part            | Choice                                                                                          |
+| --------------- | ----------------------------------------------------------------------------------------------- |
+| Framework       | Next.js (App Router), JavaScript only                                                           |
+| UI              | React and Tailwind CSS (no extra UI library)                                                    |
+| Database        | MongoDB Atlas with Mongoose                                                                     |
+| Authentication  | Own implementation: JWT in an HttpOnly cookie (`jose`) and bcrypt password hashing (`bcryptjs`) |
+| Tests           | Vitest                                                                                          |
+| Hosting         | Vercel                                                                                          |
+| Package manager | npm                                                                                             |
 
 ## Setup
 
@@ -68,25 +68,25 @@ You need Node.js 20 or newer, npm and a MongoDB Atlas cluster (the free tier is 
 
 Both variables are stored in `.env.local` (local) and in the Vercel project settings (production). The template is `.env.example`.
 
-| Variable | Meaning |
-| --- | --- |
-| `MONGODB_URI` | MongoDB Atlas connection string, including the database name |
-| `JWT_SECRET` | Long random string (at least 32 characters) used to sign login tokens. The app refuses to start with a shorter one |
+| Variable      | Meaning                                                                                                            |
+| ------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `MONGODB_URI` | MongoDB Atlas connection string, including the database name                                                       |
+| `JWT_SECRET`  | Long random string (at least 32 characters) used to sign login tokens. The app refuses to start with a shorter one |
 
 `SEED_ADMIN_PASSWORD` is optional and only read by `npm run seed` (see below).
 
 ## npm scripts
 
-| Script | What it does |
-| --- | --- |
-| `npm run dev` | Development server at <http://localhost:3000> |
-| `npm run build` | Production build |
-| `npm start` | Run the production build |
-| `npm run lint` | ESLint; must finish with zero errors and zero warnings |
-| `npm test` | Unit tests for the booking and availability rules (no database needed) |
-| `npm run seed` | **Deletes all hotels, rooms, bookings and reviews**, then creates demo hotels, rooms and demo accounts. The demo logins are printed at the end of the run (passwords are random on every run, or set `SEED_ADMIN_PASSWORD` for a fixed admin password) |
-| `npm run make-admin -- someone@example.com` | Gives an existing account the admin role. The register form can only create normal users (FR-AUTH-06), so this is how an admin is made. The person must log in again afterwards |
-| `npm run test:concurrency` | Double-booking demo: two users book the same room for the same dates at the same moment through the real API of a running server. Exactly one must succeed and the other must get `409 ROOM_UNAVAILABLE`. Start `npm run dev` first; pass a URL to test a deployed site (`npm run test:concurrency -- https://your-site.vercel.app`). It removes its temporary test data afterwards |
+| Script                                      | What it does                                                                                                                                                                                                                                                                                                                                                                        |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`                               | Development server at <http://localhost:3000>                                                                                                                                                                                                                                                                                                                                       |
+| `npm run build`                             | Production build                                                                                                                                                                                                                                                                                                                                                                    |
+| `npm start`                                 | Run the production build                                                                                                                                                                                                                                                                                                                                                            |
+| `npm run lint`                              | ESLint; must finish with zero errors and zero warnings                                                                                                                                                                                                                                                                                                                              |
+| `npm test`                                  | Unit tests for the booking and availability rules (no database needed)                                                                                                                                                                                                                                                                                                              |
+| `npm run seed`                              | **Deletes all hotels, rooms, bookings and reviews**, then creates demo hotels, rooms and demo accounts. The demo logins are printed at the end of the run (passwords are random on every run, or set `SEED_ADMIN_PASSWORD` for a fixed admin password)                                                                                                                              |
+| `npm run make-admin -- someone@example.com` | Gives an existing account the admin role. The register form can only create normal users (FR-AUTH-06), so this is how an admin is made. The person must log in again afterwards                                                                                                                                                                                                     |
+| `npm run test:concurrency`                  | Double-booking demo: two users book the same room for the same dates at the same moment through the real API of a running server. Exactly one must succeed and the other must get `409 ROOM_UNAVAILABLE`. Start `npm run dev` first; pass a URL to test a deployed site (`npm run test:concurrency -- https://your-site.vercel.app`). It removes its temporary test data afterwards |
 
 ## Demo accounts
 

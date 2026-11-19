@@ -131,7 +131,13 @@ export default function MyBookings({ upcoming, past }) {
       />
 
       {/* key: switching tabs replays the fade-in. */}
-      <div key={activeTab.id} role="tabpanel" id={`panel-${activeTab.id}`} aria-labelledby={`tab-${activeTab.id}`} className="mt-6">
+      <div
+        key={activeTab.id}
+        role="tabpanel"
+        id={`panel-${activeTab.id}`}
+        aria-labelledby={`tab-${activeTab.id}`}
+        className="mt-6"
+      >
         {bookings.length === 0 ? (
           <EmptyState icon={activeTab.empty.icon} title={activeTab.empty.title} message={activeTab.empty.message}>
             <Button href="/">Find a room</Button>
@@ -160,7 +166,7 @@ export default function MyBookings({ upcoming, past }) {
         message={
           bookingToCancel &&
           `Your stay at ${bookingToCancel.hotel.name} from ${formatShortDate(bookingToCancel.checkIn)} to ${formatShortDate(
-            bookingToCancel.checkOut
+            bookingToCancel.checkOut,
           )} (${bookingToCancel.reference}) will be cancelled. This cannot be undone.`
         }
         confirmLabel="Yes, cancel booking"

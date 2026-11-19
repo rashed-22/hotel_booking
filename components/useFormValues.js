@@ -9,7 +9,6 @@ import { useState } from "react";
  */
 export default function useFormValues(initialValues) {
   const [values, setValues] = useState(initialValues);
-  const onChange = (field) => (event) =>
-    setValues((previous) => ({ ...previous, [field]: event.target.value }));
+  const onChange = (field) => (event) => setValues((previous) => ({ ...previous, [field]: event.target.value }));
   return [values, onChange];
 }

@@ -37,7 +37,7 @@ async function main() {
     const user = await User.findOneAndUpdate(
       { email },
       { $set: { role: "admin" } },
-      { returnDocument: "after" } // return the updated user
+      { returnDocument: "after" }, // return the updated user
     );
     if (!user) {
       console.error(`No account found with email ${email}. Register it on the website first.`);

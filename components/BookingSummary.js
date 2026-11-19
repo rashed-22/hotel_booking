@@ -54,11 +54,7 @@ export default function BookingSummary({ quote }) {
         <p className="mt-1 text-right text-xs text-muted">Price in EUR, fixed when you confirm.</p>
 
         <div className="mt-6">
-          <ConfirmBookingButton
-            roomId={room.id}
-            {...stay}
-            searchHref={searchUrl({ city: hotel.city, ...stay })}
-          />
+          <ConfirmBookingButton roomId={room.id} {...stay} searchHref={searchUrl({ city: hotel.city, ...stay })} />
         </div>
 
         <p className="mt-4 flex items-start gap-2 rounded-xl bg-primary-soft p-3 text-sm text-primary-dark">

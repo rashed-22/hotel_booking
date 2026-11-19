@@ -1,9 +1,5 @@
 import mongoose from "mongoose";
-import {
-  MAX_ROOM_CAPACITY,
-  MIN_ROOM_CAPACITY,
-  ROOM_TYPES,
-} from "../lib/constants.js";
+import { MAX_ROOM_CAPACITY, MIN_ROOM_CAPACITY, ROOM_TYPES } from "../lib/constants.js";
 
 // SRS 4.1 Room. Rooms are deactivated, never hard-deleted (BR-05).
 const RoomSchema = new mongoose.Schema(
@@ -29,7 +25,7 @@ const RoomSchema = new mongoose.Schema(
     images: { type: [String], default: [] }, // image URLs (A-05)
     isActive: { type: Boolean, default: true },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 // SRS 4.3: find all rooms of a hotel quickly (hotel page, search).

@@ -115,7 +115,13 @@ export default function SearchForm({ cities = [], initialValues = {} }) {
         />
       </SearchField>
 
-      <SearchField id={idFor("guests")} label="Guests" icon="users" error={errors.guests} errorId={idFor("guests-error")}>
+      <SearchField
+        id={idFor("guests")}
+        label="Guests"
+        icon="users"
+        error={errors.guests}
+        errorId={idFor("guests-error")}
+      >
         <select
           id={idFor("guests")}
           value={values.guests}

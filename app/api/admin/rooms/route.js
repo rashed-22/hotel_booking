@@ -6,7 +6,7 @@ import { validateRoomInput } from "@/lib/validators";
 // POST /api/admin/rooms – create a room for a hotel (FR-ADMIN-03). Admin only.
 export const POST = adminRoute(async (request) => {
   const { data, response } = await readValidatedBody(request, (body) =>
-    validateRoomInput(body, { requireHotelId: true })
+    validateRoomInput(body, { requireHotelId: true }),
   );
   if (response) return response;
 

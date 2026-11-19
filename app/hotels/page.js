@@ -18,7 +18,11 @@ async function HotelGrid() {
 
   if (hotels.length === 0) {
     return (
-      <EmptyState icon="hotel" title="No hotels yet" message="Hotels will appear here as soon as they are added. Please check back soon.">
+      <EmptyState
+        icon="hotel"
+        title="No hotels yet"
+        message="Hotels will appear here as soon as they are added. Please check back soon."
+      >
         <Button href="/">Back to home</Button>
       </EmptyState>
     );

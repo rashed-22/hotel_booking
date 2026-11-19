@@ -62,7 +62,12 @@ async function BookingContent({ params, searchParams }) {
   const { quote, problem } = await getBookingQuote(stay);
   if (problem) {
     return (
-      <BookingProblem title={PROBLEM_TITLES[problem.code]} message={problem.message} hotel={problem.hotel} stay={stay} />
+      <BookingProblem
+        title={PROBLEM_TITLES[problem.code]}
+        message={problem.message}
+        hotel={problem.hotel}
+        stay={stay}
+      />
     );
   }
   return <BookingSummary quote={quote} />;

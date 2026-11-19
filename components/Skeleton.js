@@ -25,7 +25,10 @@ export function SearchResultsSkeleton({ count = 3 }) {
       <Skeleton className="hidden h-80 lg:block" />
       <ul className="space-y-5">
         {Array.from({ length: count }, (_, index) => (
-          <li key={index} className="grid gap-4 rounded-2xl bg-white p-4 ring-1 ring-line sm:grid-cols-[16rem_minmax(0,1fr)]">
+          <li
+            key={index}
+            className="grid gap-4 rounded-2xl bg-white p-4 ring-1 ring-line sm:grid-cols-[16rem_minmax(0,1fr)]"
+          >
             <Skeleton className="aspect-[4/3] w-full sm:aspect-auto sm:h-44" />
             <div className="space-y-3 py-1">
               <Skeleton className="h-6 w-1/2" />
@@ -70,7 +73,10 @@ export function BookingListSkeleton({ count = 2 }) {
       <Skeleton className="h-12 w-full max-w-xs" />
       <ul className="mt-6 space-y-5">
         {Array.from({ length: count }, (_, index) => (
-          <li key={index} className="grid gap-4 rounded-2xl bg-white p-4 ring-1 ring-line sm:grid-cols-[14rem_minmax(0,1fr)]">
+          <li
+            key={index}
+            className="grid gap-4 rounded-2xl bg-white p-4 ring-1 ring-line sm:grid-cols-[14rem_minmax(0,1fr)]"
+          >
             <Skeleton className="aspect-[16/9] w-full sm:aspect-auto sm:h-44" />
             <div className="space-y-3 py-1">
               <Skeleton className="h-6 w-1/2" />

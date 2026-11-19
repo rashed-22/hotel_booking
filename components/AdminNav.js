@@ -23,7 +23,9 @@ export default function AdminNav() {
       aria-label="Admin"
       className="rounded-2xl bg-white p-1.5 shadow-md ring-1 ring-line lg:sticky lg:top-24 lg:w-56 lg:shrink-0 lg:self-start lg:p-3"
     >
-      <p className="hidden px-3 pt-1 pb-2 text-xs font-bold tracking-widest text-muted uppercase lg:block">Admin panel</p>
+      <p className="hidden px-3 pt-1 pb-2 text-xs font-bold tracking-widest text-muted uppercase lg:block">
+        Admin panel
+      </p>
       <ul className="grid grid-cols-3 gap-1 lg:grid-cols-1">
         {LINKS.map(({ href, label, icon, exact }) => {
           const active = exact ? pathname === href : pathname.startsWith(href);

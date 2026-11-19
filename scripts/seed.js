@@ -66,8 +66,7 @@ const ROOM_PHOTOS = [
 ];
 
 // `count` photos starting at `start`, wrapping around the pool.
-const pick = (pool, start, count) =>
-  Array.from({ length: count }, (_, i) => photo(pool[(start + i) % pool.length]));
+const pick = (pool, start, count) => Array.from({ length: count }, (_, i) => photo(pool[(start + i) % pool.length]));
 
 // ---- Hotels and rooms ------------------------------------------------------
 // buildRoom(type, capacity, pricePerNight, amenities[], roomPhotoStart, photoCount)
@@ -263,7 +262,7 @@ async function main() {
       Hotel.deleteMany({}),
     ]);
     console.log(
-      `Cleared ${hotels.deletedCount} hotels, ${rooms.deletedCount} rooms, ${bookings.deletedCount} bookings, ${reviews.deletedCount} reviews.`
+      `Cleared ${hotels.deletedCount} hotels, ${rooms.deletedCount} rooms, ${bookings.deletedCount} bookings, ${reviews.deletedCount} reviews.`,
     );
 
     const accounts = await createDemoUsers();

@@ -19,6 +19,6 @@ export default function useHydrated() {
   return useSyncExternalStore(
     subscribeToNothing,
     () => true, // in the browser, after hydration
-    () => false // on the server and during hydration
+    () => false, // on the server and during hydration
   );
 }

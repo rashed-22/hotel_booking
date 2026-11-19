@@ -24,7 +24,7 @@ const UserSchema = new mongoose.Schema(
       city: { type: String, trim: true, maxlength: MAX_CITY_LENGTH },
     },
   },
-  { timestamps: true } // adds createdAt and updatedAt
+  { timestamps: true }, // adds createdAt and updatedAt
 );
 
 // Reuse the compiled model if it exists, so hot reload in dev does not throw

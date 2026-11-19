@@ -58,7 +58,10 @@ export default function SearchResultCard({ result, stay, index, isCheapest }) {
           {result.amenities.length > 0 && (
             <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Room amenities">
               {result.amenities.slice(0, 3).map((amenity) => (
-                <li key={amenity} className="rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-medium text-primary-dark">
+                <li
+                  key={amenity}
+                  className="rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-medium text-primary-dark"
+                >
                   {amenity}
                 </li>
               ))}

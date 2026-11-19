@@ -24,7 +24,9 @@ function StayPrice({ room, stay, availability }) {
     <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
       <p className="text-sm text-muted">
         {pluralize(stay.nights, "night")}, total{" "}
-        <span className="text-lg font-bold text-ink">EUR {formatPrice(calculateTotalPrice(room.pricePerNight, stay.nights))}</span>
+        <span className="text-lg font-bold text-ink">
+          EUR {formatPrice(calculateTotalPrice(room.pricePerNight, stay.nights))}
+        </span>
       </p>
       <Button href={bookingUrl(room.id, stay)} prefetch={false} variant="accent">
         Book this room
@@ -55,7 +57,10 @@ export default function RoomCard({ room, hotelName, stay = null, availability = 
         {room.amenities.length > 0 && (
           <ul className="mt-4 flex flex-wrap gap-2" aria-label="Room amenities">
             {room.amenities.map((amenity) => (
-              <li key={amenity} className="rounded-full bg-primary-soft px-3 py-1 text-xs font-medium text-primary-dark">
+              <li
+                key={amenity}
+                className="rounded-full bg-primary-soft px-3 py-1 text-xs font-medium text-primary-dark"
+              >
                 {amenity}
               </li>
             ))}

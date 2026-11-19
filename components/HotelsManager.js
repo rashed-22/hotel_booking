@@ -61,10 +61,31 @@ function HotelForm({ hotel, onSaved, onCancel }) {
       onCancel={onCancel}
     >
       <div className="grid gap-4 sm:grid-cols-2">
-        <FormField id="name" label="Name" required value={values.name} onChange={onChange("name")} error={fieldErrors.name} />
-        <FormField id="city" label="City" required value={values.city} onChange={onChange("city")} error={fieldErrors.city} />
+        <FormField
+          id="name"
+          label="Name"
+          required
+          value={values.name}
+          onChange={onChange("name")}
+          error={fieldErrors.name}
+        />
+        <FormField
+          id="city"
+          label="City"
+          required
+          value={values.city}
+          onChange={onChange("city")}
+          error={fieldErrors.city}
+        />
       </div>
-      <FormField id="address" label="Address" required value={values.address} onChange={onChange("address")} error={fieldErrors.address} />
+      <FormField
+        id="address"
+        label="Address"
+        required
+        value={values.address}
+        onChange={onChange("address")}
+        error={fieldErrors.address}
+      />
       <FormField
         as="textarea"
         rows={4}
