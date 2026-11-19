@@ -18,6 +18,9 @@ out/
 # Vercel
 .vercel
 
+# Claude Code personal settings (the shared .claude/settings.json IS committed)
+.claude/settings.local.json
+
 # debug logs
 npm-debug.log*
 
