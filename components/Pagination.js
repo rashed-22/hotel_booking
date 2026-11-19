@@ -1,9 +1,11 @@
 import Button from "@/components/Button";
 import Icon from "@/components/Icon";
+import { pageCount as countPages } from "@/lib/pagination";
 
-// Previous / Next controls with "Page X of Y". Renders nothing for a single page.
+// Previous / Next controls with "Page X of Y". Renders nothing for a single
+// page, so the controls only appear when there is more than one page (FR-SEARCH-07).
 export default function Pagination({ page, pageSize, total, onPageChange }) {
-  const pageCount = Math.max(1, Math.ceil(total / pageSize));
+  const pageCount = countPages(total, pageSize);
   if (pageCount === 1) return null;
 
   return (

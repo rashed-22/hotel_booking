@@ -9,24 +9,27 @@ BookNSnooze is a hotel booking website where guests search rooms from several ho
 - Browse all active hotels and open a hotel page with description, address, amenities, an image gallery and its rooms (FR-HOTEL-01..03)
 - Search by city, check-in, check-out and number of guests with a date-range picker; results from all hotels are shown in one list, cheapest first, with price per night and total price (FR-SEARCH-01..04)
 - Filter results by price range and room type without a new search (FR-SEARCH-05)
+- Sort results by price, low to high or high to low (FR-SEARCH-06), 10 results per page (FR-SEARCH-07); filters, order and page are kept in the URL and survive a refresh
 
 **Registered users**
 
 - Register and log in with email and password; the session lasts 24 hours (FR-AUTH-01..05)
 - Book a room after checking a summary (hotel, room, dates, nights, guests, total price); a guest who clicks Book is sent to login and then returned with the search kept (FR-BOOK-01..05)
 - See own bookings split into upcoming and past, and cancel an upcoming booking until the day before check-in (FR-BOOK-06, FR-BOOK-07)
+- Edit the name and saved preferences (budget per night, preferred city) on the profile page (FR-AUTH-07)
 
 **Admins**
 
 - Create, edit and deactivate hotels and rooms, with field-level validation (FR-ADMIN-02, 03, 07)
 - List all bookings with filters for hotel, status and date, and cancel any booking (FR-ADMIN-04, 05)
+- Dashboard with live counts: hotels, rooms, upcoming bookings and bookings made this month (FR-ADMIN-06)
 
 **Quality**
 
 - Responsive from 360 px to 1920 px, keyboard accessible, `prefers-reduced-motion` respected
 - Friendly 404 and error pages; the app never shows a stack trace
 
-Only the **Must** requirements of the SRS are built so far. Profile and preferences, extra sorting, pagination, the dashboard counts, reviews and recommendations are Should or Could items.
+All **Must** and **Should** requirements of the SRS are built. Reviews, ratings (and sorting by rating) and recommendations are Could items.
 
 ## Tech stack
 

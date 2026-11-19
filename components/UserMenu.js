@@ -19,7 +19,7 @@ function MenuLink({ href, icon, onSelect, className = "", children }) {
   );
 }
 
-// Dropdown for the logged-in user: name button, My bookings, Admin link (admins only) and Log out.
+// Dropdown for the logged-in user: name button, My bookings, Profile, Admin link (admins only) and Log out.
 export default function UserMenu({ name, isAdmin }) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef(null);
@@ -69,6 +69,9 @@ export default function UserMenu({ name, isAdmin }) {
           </MenuLink>
           <MenuLink href="/account/bookings" icon="ticket" onSelect={() => setOpen(false)}>
             My bookings
+          </MenuLink>
+          <MenuLink href="/account/profile" icon="user" onSelect={() => setOpen(false)}>
+            Profile
           </MenuLink>
           {isAdmin && (
             <MenuLink href="/admin" icon="dashboard" onSelect={() => setOpen(false)}>

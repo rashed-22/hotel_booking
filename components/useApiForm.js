@@ -14,8 +14,10 @@ import { hasErrors } from "@/lib/validators";
  *
  * `submitting` stays true after a success on purpose: the form is then
  * closed or the page navigates away, so the button never flashes back.
+ * A form that stays on screen after saving (the profile) passes
+ * `stayOnPage: true` so its button becomes usable again.
  */
-export default function useApiForm({ url, method = "POST", onSuccess }) {
+export default function useApiForm({ url, method = "POST", onSuccess, stayOnPage = false }) {
   const [fieldErrors, setFieldErrors] = useState({});
   const [formError, setFormError] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -37,6 +39,7 @@ export default function useApiForm({ url, method = "POST", onSuccess }) {
       return;
     }
     await onSuccess(result.data);
+    if (stayOnPage) setSubmitting(false);
   }
 
   return { fieldErrors, formError, submitting, submit };

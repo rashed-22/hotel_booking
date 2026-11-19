@@ -90,3 +90,29 @@ export function BookingListSkeleton({ count = 2 }) {
     </div>
   );
 }
+
+/** Placeholder for the profile page: profile card and the form. */
+export function ProfileSkeleton() {
+  return (
+    <div aria-label="Loading profile" className="grid gap-6 lg:grid-cols-[20rem_minmax(0,1fr)]">
+      <Skeleton className="h-80 w-full" />
+      <div className="space-y-6">
+        <Skeleton className="h-36 w-full" />
+        <Skeleton className="h-56 w-full" />
+      </div>
+    </div>
+  );
+}
+
+/** Placeholder for the dashboard stat cards. */
+export function StatCardsSkeleton({ count = 4 }) {
+  return (
+    <ul aria-label="Loading counts" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      {Array.from({ length: count }, (_, index) => (
+        <li key={index}>
+          <Skeleton className="h-36 w-full" />
+        </li>
+      ))}
+    </ul>
+  );
+}

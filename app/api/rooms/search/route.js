@@ -1,13 +1,14 @@
 import { apiRoute } from "@/lib/routes";
 import { errorResponse } from "@/lib/api";
-import { SEARCH_PAGE_SIZE } from "@/lib/constants";
 import { searchAvailableRooms } from "@/lib/search";
-import { applyResultFilters, paginate } from "@/lib/searchResults";
+import { buildResultPage } from "@/lib/searchResults";
 import { hasErrors, validateRoomSearchQuery } from "@/lib/validators";
 
-// GET /api/rooms/search?city&checkIn&checkOut&guests&minPrice&maxPrice&type&page
-// Available rooms from all hotels in a city, cheapest first (FR-SEARCH-01..05).
-// Response: { results, page, pageSize, total }, with SEARCH_PAGE_SIZE results per page.
+// GET /api/rooms/search?city&checkIn&checkOut&guests&minPrice&maxPrice&type&sort&page
+// Available rooms from all hotels in a city (FR-SEARCH-01..07): filtered, then
+// sorted (sort=price-asc, the default, or price-desc), then 10 per page. The
+// /search page uses the same buildResultPage(), so both always agree.
+// Response: { results, page, pageSize, total }; `total` counts the matching rooms.
 export const GET = apiRoute(async (request) => {
   // URL values are always strings, so no { "$ne": ... } objects can get in.
   const query = Object.fromEntries(new URL(request.url).searchParams);
@@ -18,7 +19,6 @@ export const GET = apiRoute(async (request) => {
   }
 
   const available = await searchAvailableRooms(data);
-  const filtered = applyResultFilters(available, data);
-  const { items, page, pageSize, total } = paginate(filtered, data.page, SEARCH_PAGE_SIZE);
+  const { items, page, pageSize, total } = buildResultPage(available, data);
   return Response.json({ results: items, page, pageSize, total });
 });
