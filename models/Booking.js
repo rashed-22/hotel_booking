@@ -73,6 +73,8 @@ BookingSchema.pre("validate", function () {
 
 // SRS 4.3: availability checks look up bookings of one room by date range.
 BookingSchema.index({ roomId: 1, checkIn: 1, checkOut: 1 });
+// "My bookings" (FR-BOOK-06) lists one user's bookings split by check-out date.
+BookingSchema.index({ userId: 1, checkOut: 1 });
 
 export default mongoose.models.Booking ||
   mongoose.model("Booking", BookingSchema);

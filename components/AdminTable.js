@@ -1,24 +1,5 @@
 import EmptyState from "@/components/EmptyState";
 
-const BADGE_STYLES = {
-  active: "bg-green-100 text-green-800",
-  confirmed: "bg-green-100 text-green-800",
-  inactive: "bg-zinc-200 text-zinc-700",
-  cancelled: "bg-red-100 text-red-800",
-};
-
-// Green "Active" / grey "Inactive" / red "Cancelled" label used in admin tables.
-export function StatusBadge({ status }) {
-  const label = status.charAt(0).toUpperCase() + status.slice(1);
-  return (
-    <span
-      className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap ${BADGE_STYLES[status] ?? BADGE_STYLES.inactive}`}
-    >
-      {label}
-    </span>
-  );
-}
-
 // Tighter cells until xl: from md to lg the table has only ~720 px next to the
 // admin menu, and the 7 booking columns must fit without scrolling.
 const CELL_PADDING = "px-3 py-3 xl:px-4";

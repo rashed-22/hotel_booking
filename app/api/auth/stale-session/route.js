@@ -1,6 +1,6 @@
 import { apiRoute } from "@/lib/routes";
 import { endSession } from "@/lib/auth";
-import { safeNextPath } from "@/lib/validators";
+import { safeNextPath } from "@/lib/urls";
 
 // GET /api/auth/stale-session?next=/login – clear a login cookie that no
 // longer belongs to a valid session, then redirect to a local page. Pages

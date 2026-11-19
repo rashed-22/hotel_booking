@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { AUTH_COOKIE } from "@/lib/constants";
 import { verifyToken } from "@/lib/token";
+import { withNextParam } from "@/lib/urls";
 
 /*
  * proxy.js (called middleware.js before Next.js 16) runs BEFORE a page is
@@ -24,10 +25,9 @@ export async function proxy(request) {
   if (isGuestOnly) return NextResponse.next();
 
   if (!session) {
-    // Send the user to the login page and remember where they wanted to go.
-    const loginUrl = new URL("/login", request.url);
-    loginUrl.searchParams.set("next", pathname + search);
-    const response = NextResponse.redirect(loginUrl);
+    // Send the user to the login page and remember where they wanted to go,
+    // query string included (FR-BOOK-01: dates and guests are kept).
+    const response = NextResponse.redirect(new URL(withNextParam("/login", pathname + search), request.url));
     // If there was a cookie, it is expired or invalid, so remove it.
     if (token) response.cookies.delete(AUTH_COOKIE);
     return response;

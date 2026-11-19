@@ -6,10 +6,10 @@ export const metadata = { title: "Log in – BookNSnooze" };
 
 // The form reads ?next from the URL (useSearchParams), so Next.js needs it
 // inside <Suspense>.
-export default function LoginPage() {
+export default function LoginPage({ searchParams }) {
   return (
     <Suspense>
-      <GuestOnly path="/login">
+      <GuestOnly path="/login" searchParams={searchParams}>
         <LoginForm />
       </GuestOnly>
     </Suspense>

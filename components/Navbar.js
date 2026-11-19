@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { unstable_rethrow } from "next/navigation";
-import Button from "@/components/Button";
+import GuestAuthLinks from "@/components/GuestAuthLinks";
 import Icon from "@/components/Icon";
 import StickyHeader from "@/components/StickyHeader";
 import UserMenu from "@/components/UserMenu";
@@ -53,12 +53,7 @@ export default async function Navbar() {
   if (!user) {
     return (
       <NavShell>
-        <Button href="/login" variant="ghost" size="sm">
-          Log in
-        </Button>
-        <Button href="/register" size="sm">
-          Register
-        </Button>
+        <GuestAuthLinks />
       </NavShell>
     );
   }

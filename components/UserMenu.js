@@ -5,7 +5,21 @@ import Link from "next/link";
 import Icon from "@/components/Icon";
 import LogoutButton from "@/components/LogoutButton";
 
-// Dropdown for the logged-in user: name button, Admin link (admins only) and Log out.
+function MenuLink({ href, icon, onSelect, children }) {
+  return (
+    <Link
+      href={href}
+      role="menuitem"
+      onClick={onSelect}
+      className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium hover:bg-primary-soft hover:text-primary"
+    >
+      <Icon name={icon} className="h-4 w-4" />
+      {children}
+    </Link>
+  );
+}
+
+// Dropdown for the logged-in user: name button, My bookings, Admin link (admins only) and Log out.
 export default function UserMenu({ name, isAdmin }) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef(null);
@@ -49,16 +63,13 @@ export default function UserMenu({ name, isAdmin }) {
           role="menu"
           className="absolute right-0 mt-2 w-48 origin-top-right animate-scale-in rounded-xl border border-line bg-white p-1 shadow-xl"
         >
+          <MenuLink href="/account/bookings" icon="ticket" onSelect={() => setOpen(false)}>
+            My bookings
+          </MenuLink>
           {isAdmin && (
-            <Link
-              href="/admin"
-              role="menuitem"
-              onClick={() => setOpen(false)}
-              className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium hover:bg-primary-soft hover:text-primary"
-            >
-              <Icon name="dashboard" className="h-4 w-4" />
+            <MenuLink href="/admin" icon="dashboard" onSelect={() => setOpen(false)}>
               Admin panel
-            </Link>
+            </MenuLink>
           )}
           <LogoutButton />
         </div>

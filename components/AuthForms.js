@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import Alert from "@/components/Alert";
 import Button from "@/components/Button";
 import FormField from "@/components/FormField";
@@ -9,8 +9,8 @@ import Img from "@/components/Img";
 import useApiForm from "@/components/useApiForm";
 import useHydrated from "@/components/useHydrated";
 import { AUTH_IMAGE_URL } from "@/lib/constants";
+import { safeNextPath, withNextParam } from "@/lib/urls";
 import {
-  safeNextPath,
   validateEmail,
   validateLoginInput,
   validateName,
@@ -23,28 +23,28 @@ import {
  *  1. check the fields in the browser for quick feedback,
  *  2. POST JSON to the API (which validates everything again),
  *  3. show field errors or a general error from the API response,
- *  4. on success go to ?next (or "/") and refresh the header.
+ *  4. on success load ?next (or "/") as a new page, so the header is fresh too.
  */
 
 function useAuthForm(endpoint) {
-  const router = useRouter();
   const next = safeNextPath(useSearchParams().get("next"));
 
   const form = useApiForm({
     url: endpoint,
     onSuccess: () => {
-      // The server has set the HttpOnly cookie. Go on to the page the user
-      // wanted, and refresh so the Navbar shows their name.
-      router.replace(next);
-      router.refresh();
+      // The server has set the HttpOnly cookie. Now load the page the user
+      // wanted (FR-BOOK-01) as a NEW page load, not a client-side navigation:
+      //  - the client router may still remember "this booking URL redirects
+      //    to /login" from before the login, and would reuse that answer;
+      //  - router.refresh() would re-render /login itself, and a logged-in
+      //    user is sent away from /login.
+      // A page load asks the server again with the new cookie, so the booking
+      // page and the Navbar (with the user's name) are always fresh.
+      // replace(): the Back button does not return to the login form.
+      window.location.replace(next);
     },
   });
   return { ...form, next };
-}
-
-// Keep ?next when switching between login and register.
-function withNext(path, next) {
-  return next === "/" ? path : `${path}?next=${encodeURIComponent(next)}`;
 }
 
 // Card with a photo panel on wide screens and the form next to it.
@@ -98,7 +98,7 @@ export function LoginForm() {
       subtitle="Log in to book and manage your stays."
       footer={
         <>
-          No account yet? <SwitchLink href={withNext("/register", next)}>Register</SwitchLink>
+          No account yet? <SwitchLink href={withNextParam("/register", next)}>Register</SwitchLink>
         </>
       }
     >
@@ -145,7 +145,7 @@ export function RegisterForm() {
       subtitle="It takes less than a minute."
       footer={
         <>
-          Already have an account? <SwitchLink href={withNext("/login", next)}>Log in</SwitchLink>
+          Already have an account? <SwitchLink href={withNextParam("/login", next)}>Log in</SwitchLink>
         </>
       }
     >

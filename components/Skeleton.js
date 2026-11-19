@@ -49,3 +49,38 @@ export function AdminPageSkeleton() {
     </div>
   );
 }
+
+/** Placeholder for the booking summary: hotel photo + stay card and the price card. */
+export function BookingSummarySkeleton() {
+  return (
+    <div aria-label="Loading booking" className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <div className="space-y-6">
+        <Skeleton className="aspect-[16/9] w-full sm:aspect-[21/9]" />
+        <Skeleton className="h-56 w-full" />
+      </div>
+      <Skeleton className="h-80 w-full" />
+    </div>
+  );
+}
+
+/** Placeholder for the "My bookings" list. */
+export function BookingListSkeleton({ count = 2 }) {
+  return (
+    <div aria-label="Loading bookings">
+      <Skeleton className="h-12 w-full max-w-xs" />
+      <ul className="mt-6 space-y-5">
+        {Array.from({ length: count }, (_, index) => (
+          <li key={index} className="grid gap-4 rounded-2xl bg-white p-4 ring-1 ring-line sm:grid-cols-[14rem_minmax(0,1fr)]">
+            <Skeleton className="aspect-[16/9] w-full sm:aspect-auto sm:h-44" />
+            <div className="space-y-3 py-1">
+              <Skeleton className="h-6 w-1/2" />
+              <Skeleton className="h-4 w-1/3" />
+              <Skeleton className="h-4 w-2/3" />
+              <Skeleton className="mt-6 h-9 w-full" />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}

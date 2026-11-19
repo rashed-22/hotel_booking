@@ -1,12 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import AdminTable, { StatusBadge } from "@/components/AdminTable";
+import AdminTable from "@/components/AdminTable";
 import BookingFilters, { EMPTY_BOOKING_FILTERS } from "@/components/BookingFilters";
 import Button from "@/components/Button";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import Pagination from "@/components/Pagination";
 import { AdminPageSkeleton } from "@/components/Skeleton";
+import StatusBadge from "@/components/StatusBadge";
 import { useToast } from "@/components/Toast";
 import { fetchJson } from "@/lib/fetchJson";
 import { formatPrice, roomTypeLabel } from "@/lib/format";
