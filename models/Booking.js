@@ -5,7 +5,7 @@ import { BOOKING_STATUSES, MAX_GUESTS, MAX_STAY_NIGHTS } from "../lib/constants.
  * SRS 4.1 Booking.
  *
  * checkIn / checkOut are stored as "YYYY-MM-DD" strings, the same format the
- * API uses (CLAUDE.md rule 6). Storing plain dates avoids time-zone shifts
+ * API uses (SRS 5.3). Storing plain dates avoids time-zone shifts
  * (all dates are Finnish dates, A-04), and strings in this format compare
  * correctly with < and >, which is exactly what the overlap rule BR-01 needs:
  *   new.checkIn < existing.checkOut && new.checkOut > existing.checkIn

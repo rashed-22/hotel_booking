@@ -111,7 +111,7 @@
   @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
 }
 
-/* Clean light theme only (dark mode is optional, see CLAUDE.md). */
+/* Clean light theme only (dark mode is optional). */
 :root {
   color-scheme: light;
 }

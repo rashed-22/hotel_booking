@@ -18,8 +18,10 @@ out/
 # Vercel
 .vercel
 
-# Claude Code personal settings (the shared .claude/settings.json IS committed)
-.claude/settings.local.json
+# local AI tool files (not part of the project)
+CLAUDE.md
+AGENTS.md
+.claude/
 
 # debug logs
 npm-debug.log*
@@ -33,5 +35,3 @@ next-env.d.ts
 .DS_Store
 Thumbs.db
 desktop.ini
-
-.vercel

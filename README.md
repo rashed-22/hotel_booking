@@ -40,8 +40,11 @@ All **Must** and **Should** requirements of the SRS are built. Reviews, ratings 
 | Database        | MongoDB Atlas with Mongoose                                                                     |
 | Authentication  | Own implementation: JWT in an HttpOnly cookie (`jose`) and bcrypt password hashing (`bcryptjs`) |
 | Tests           | Vitest                                                                                          |
+| Code quality    | ESLint and Prettier                                                                             |
 | Hosting         | Vercel                                                                                          |
 | Package manager | npm                                                                                             |
+
+**Development tools:** AI coding tools were used during development.
 
 ## Setup
 
@@ -86,6 +89,7 @@ Both variables are stored in `.env.local` (local) and in the Vercel project sett
 | `npm run build`                             | Production build                                                                                                                                                                                                                                                                                                                                                                    |
 | `npm start`                                 | Run the production build                                                                                                                                                                                                                                                                                                                                                            |
 | `npm run lint`                              | ESLint; must finish with zero errors and zero warnings                                                                                                                                                                                                                                                                                                                              |
+| `npm run format` / `npm run format:check`   | Format all files with Prettier / check the formatting without changing files                                                                                                                                                                                                                                                                                                        |
 | `npm test`                                  | Unit tests for the booking and availability rules (no database needed)                                                                                                                                                                                                                                                                                                              |
 | `npm run seed`                              | **Deletes all hotels, rooms, bookings and reviews**, then creates demo hotels, rooms and demo accounts. The demo logins are printed at the end of the run (passwords are random on every run, or set `SEED_ADMIN_PASSWORD` for a fixed admin password)                                                                                                                              |
 | `npm run make-admin -- someone@example.com` | Gives an existing account the admin role. The register form can only create normal users (FR-AUTH-06), so this is how an admin is made. The person must log in again afterwards                                                                                                                                                                                                     |
@@ -94,6 +98,12 @@ Both variables are stored in `.env.local` (local) and in the Vercel project sett
 ## Demo accounts
 
 `npm run seed` creates one admin and two normal users and prints their emails and passwords at the end of the run. The passwords are not stored in this repository.
+
+| Role  | Email                    |
+| ----- | ------------------------ |
+| admin | `admin@booknsnooze.test` |
+| user  | `maija@booknsnooze.test` |
+| user  | `jukka@booknsnooze.test` |
 
 ## Deployment
 
