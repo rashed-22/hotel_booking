@@ -2,6 +2,10 @@
 
 BookNSnooze is a hotel booking website where guests search rooms from several hotels in one place and compare prices for the same city and dates. It is a Capstone project at Centria University of Applied Sciences (final presentation: 30 November 2026). The full requirements are in [docs/SRS.md](docs/SRS.md); every feature in the code refers to a requirement ID from that document (for example FR-BOOK-03).
 
+**Live demo: [https://booknsnooze.vercel.app](https://booknsnooze.vercel.app)**
+
+**Try it:** guests can browse hotels and search rooms without an account. Booking needs a registered user, so register on the site first.
+
 ## Features
 
 **Guests**
